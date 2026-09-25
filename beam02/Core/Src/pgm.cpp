@@ -114,8 +114,6 @@ int pgm_init() {
 	HAL_TIM_Base_Start_IT(&htim8);
 	auto sys_clock_MHz = SystemCoreClock / 1000000;
 
-        printf("Initialized\n");
-        
 	return 0;
 }
 
@@ -186,7 +184,7 @@ extern "C" void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
     	buf2.put(AD_RES_BUFFER[i+2]);
     	buf1.put(AD_RES_BUFFER[i+1]);
     	const int g = (AD_RES_BUFFER[i] + buf3.queue() + buf2.queue() + buf1.queue())/4;
-    	DA_RES_BUFFER[i/4] = g; //AD_RES_BUFFER[i+3];
+    	DA_RES_BUFFER[i/4] = g*4; //AD_RES_BUFFER[i+3];
 
     	//buf_out.put(g);
     }

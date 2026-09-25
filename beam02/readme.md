@@ -2,11 +2,17 @@
 # MCU 
 
 J'ai le mcu STM32F407ZGT6
+1024kBytes Flash
+192kByes RAM
+114 IO
+168MHz freq max
 
-- pour spécifier la config du hard et générer le code : STM32CubeMX 
+- pour spécifier la config du hard et générer le code : STM32CubeMX
+
+  ( ici : /mnt/hd3/users/Louis/STM32CubeMX/jre/bin/java -jar /mnt/hd3/users/Louis/STM32CubeMX/STM32CubeMX )
+
   ouvrir beam02/beam02.ioc
   => generate code
-
 
 - aller dans beam32/Core/Src
   là est le source cpp
@@ -17,6 +23,9 @@ J'ai le mcu STM32F407ZGT6
   je les ai installés avec l'installeur trouvé ici : https://www.st.com/en/development-tools/stm32cubeide.html
   et https://www.st.com/en/development-tools/stm32cubeprog.html
   prendre la version linux generic ( because linux mint 22 )
+
+  STM32CubeIde permet de créer un nouveau projet
+  
   
 
 # led embarquée
@@ -42,13 +51,13 @@ ADC In : pins 6,7,8,9 ( A6, A7, B0, B1)
 - desired timer freq : 100KHz
 - solve : => ARR=15
 
+toggle pin PD1 a chaque conversion
+toggle PC13, tous les 30000 fois , ~ 1sec
+
 ## DAC => timer 6
 
 DAC out : PA4
-
-
-
-
+toggle PB2 a chaque fois
 
 
 [notebook](https://colab.research.google.com/drive/1mBSUoHLU5fF2yGJLQd4LiWSCUpsHnCSH?usp=sharing)
