@@ -42,10 +42,7 @@ template <int size, typename T> struct Buf {
   const T head() const { return buffer[p]; }
 };
 
-FATFS fs;
-FIL wav_file;
-UINT bytes_written;
-uint32_t total_data_bytes = 0;
+
 
 const float speed_sound_m_sec = 340.;
 const float inter_like_dist = 0.1;
@@ -114,10 +111,8 @@ uint32_t DA_RES_BUFFER[NN/4];
 int pgm_init() {
 
 	HAL_ADC_Start_DMA(&hadc1, AD_RES_BUFFER, NN);
-	HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, DA_RES_BUFFER, NN/4, DAC_ALIGN_12B_R);
+        //	HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, DA_RES_BUFFER, NN/4, DAC_ALIGN_12B_R);
 	//HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, (uint32_t*)Wave_LUT, wave_len, DAC_ALIGN_12B_R);
-	HAL_TIM_Base_Start_IT(&htim6);
-	HAL_TIM_Base_Start_IT(&htim8);
 	auto sys_clock_MHz = SystemCoreClock / 1000000;
 
 	return 0;

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc8zHcRW.s 			page 1
+ARM GAS  /tmp/ccRlMB7K.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
   27:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** /** @addtogroup STM32G4xx_HAL_Driver
   28:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   * @{
   29:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   */
-ARM GAS  /tmp/cc8zHcRW.s 			page 2
+ARM GAS  /tmp/ccRlMB7K.s 			page 2
 
 
   30:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
   84:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     (@) Important note: Care must be taken when HAL_RCCEx_PeriphCLKConfig() is used to
   85:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         select the RTC clock source; in this case the Backup domain will be reset in
   86:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         order to modify the RTC Clock source, as consequence RTC registers (including
-ARM GAS  /tmp/cc8zHcRW.s 			page 3
+ARM GAS  /tmp/ccRlMB7K.s 			page 3
 
 
   87:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         the backup registers) are set to their reset values.
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
   46 0004 0446     		mov	r4, r0
  125:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t tmpregister;
   47              		.loc 1 125 3 is_stmt 1 view .LVU2
-ARM GAS  /tmp/cc8zHcRW.s 			page 4
+ARM GAS  /tmp/ccRlMB7K.s 			page 4
 
 
  126:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t tickstart;
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
   83 002a 019B     		ldr	r3, [sp, #4]
   84              	.LBE3:
   85              		.loc 1 144 7 view .LVU20
-ARM GAS  /tmp/cc8zHcRW.s 			page 5
+ARM GAS  /tmp/ccRlMB7K.s 			page 5
 
 
  145:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       pwrclkchanged = SET;
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  126 0054 02E0     		b	.L5
  127              	.LVL9:
  128              	.L28:
-ARM GAS  /tmp/cc8zHcRW.s 			page 6
+ARM GAS  /tmp/ccRlMB7K.s 			page 6
 
 
  136:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  167              	.LVL15:
  172:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         /* RTC Clock selection can be changed only if the Backup Domain is reset */
  173:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         __HAL_RCC_BACKUPRESET_FORCE();
-ARM GAS  /tmp/cc8zHcRW.s 			page 7
+ARM GAS  /tmp/ccRlMB7K.s 			page 7
 
 
  168              		.loc 1 173 9 is_stmt 1 view .LVU52
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  196              	.L7:
  197              	.LVL17:
  200:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 8
+ARM GAS  /tmp/ccRlMB7K.s 			page 8
 
 
  201:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  227 00d0 FFF7FEFF 		bl	HAL_GetTick
  228              	.LVL21:
  188:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****           {
-ARM GAS  /tmp/cc8zHcRW.s 			page 9
+ARM GAS  /tmp/ccRlMB7K.s 			page 9
 
 
  229              		.loc 1 188 29 discriminator 1 view .LVU73
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  263              		.loc 1 231 3 view .LVU84
  264              		.loc 1 231 21 is_stmt 0 view .LVU85
  265 00fe 2368     		ldr	r3, [r4]
-ARM GAS  /tmp/cc8zHcRW.s 			page 10
+ARM GAS  /tmp/ccRlMB7K.s 			page 10
 
 
  266              		.loc 1 231 5 view .LVU86
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  295 0132 2368     		ldr	r3, [r4]
  296              		.loc 1 256 5 view .LVU96
  297 0134 13F0080F 		tst	r3, #8
-ARM GAS  /tmp/cc8zHcRW.s 			page 11
+ARM GAS  /tmp/ccRlMB7K.s 			page 11
 
 
  298 0138 08D0     		beq	.L15
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  321 0162 C2F88830 		str	r3, [r2, #136]
  322              	.L16:
  288:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   }
-ARM GAS  /tmp/cc8zHcRW.s 			page 12
+ARM GAS  /tmp/ccRlMB7K.s 			page 12
 
 
  289:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  353              		.loc 1 312 3 view .LVU114
  354              		.loc 1 312 21 is_stmt 0 view .LVU115
  355 019a 2368     		ldr	r3, [r4]
-ARM GAS  /tmp/cc8zHcRW.s 			page 13
+ARM GAS  /tmp/ccRlMB7K.s 			page 13
 
 
  356              		.loc 1 312 5 view .LVU116
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  379 01c6 616A     		ldr	r1, [r4, #36]
  380 01c8 0B43     		orrs	r3, r3, r1
  381 01ca C2F88830 		str	r3, [r2, #136]
-ARM GAS  /tmp/cc8zHcRW.s 			page 14
+ARM GAS  /tmp/ccRlMB7K.s 			page 14
 
 
  382              	.L20:
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  370:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     assert_param(IS_RCC_I2SCLKSOURCE(PeriphClkInit->I2sClockSelection));
  410              		.loc 1 370 5 is_stmt 1 view .LVU135
  371:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/cc8zHcRW.s 			page 15
+ARM GAS  /tmp/ccRlMB7K.s 			page 15
 
 
  372:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     /* Configure the I2S interface clock source */
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  442              		.loc 1 394 7 view .LVU147
  443 022e B3F1807F 		cmp	r3, #16777216
  444 0232 3FD0     		beq	.L36
-ARM GAS  /tmp/cc8zHcRW.s 			page 16
+ARM GAS  /tmp/ccRlMB7K.s 			page 16
 
 
  445              	.L23:
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  421:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   {
  422:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     assert_param(IS_RCC_RNGCLKSOURCE(PeriphClkInit->RngClockSelection));
  473              		.loc 1 422 5 is_stmt 1 view .LVU159
-ARM GAS  /tmp/cc8zHcRW.s 			page 17
+ARM GAS  /tmp/ccRlMB7K.s 			page 17
 
 
  423:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     __HAL_RCC_RNG_CONFIG(PeriphClkInit->RngClockSelection);
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  442:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     {
  443:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       /* Enable PLLADCCLK output */
  444:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       __HAL_RCC_PLLCLKOUT_ENABLE(RCC_PLL_ADCCLK);
-ARM GAS  /tmp/cc8zHcRW.s 			page 18
+ARM GAS  /tmp/ccRlMB7K.s 			page 18
 
 
  445:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  520              	.LCFI3:
  521              		.cfi_restore_state
  359:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/cc8zHcRW.s 			page 19
+ARM GAS  /tmp/ccRlMB7K.s 			page 19
 
 
  522              		.loc 1 359 7 is_stmt 1 view .LVU174
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  573              	.LVL26:
  574              	.LFB330:
  488:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/cc8zHcRW.s 			page 20
+ARM GAS  /tmp/ccRlMB7K.s 			page 20
 
 
  489:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** /**
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  538:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
  539:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** #elif defined(STM32G471xx)
  540:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/cc8zHcRW.s 			page 21
+ARM GAS  /tmp/ccRlMB7K.s 			page 21
 
 
  541:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   PeriphClkInit->PeriphClockSelection = RCC_PERIPHCLK_USART1  | RCC_PERIPHCLK_USART2 | RCC_PERIPHCL
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  578:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
  579:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** #if defined(USART3)
  580:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Get the USART3 clock source ---------------------------------------------*/
-ARM GAS  /tmp/cc8zHcRW.s 			page 22
+ARM GAS  /tmp/ccRlMB7K.s 			page 22
 
 
  581:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   PeriphClkInit->Usart3ClockSelection  = __HAL_RCC_GET_USART3_SOURCE();
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  605:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   PeriphClkInit->I2c3ClockSelection    = __HAL_RCC_GET_I2C3_SOURCE();
  627              		.loc 1 605 3 is_stmt 1 view .LVU204
  628              		.loc 1 605 42 is_stmt 0 view .LVU205
-ARM GAS  /tmp/cc8zHcRW.s 			page 23
+ARM GAS  /tmp/ccRlMB7K.s 			page 23
 
 
  629 004c D3F88820 		ldr	r2, [r3, #136]
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  632:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Get the USB clock source ------------------------------------------------*/
  633:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   PeriphClkInit->UsbClockSelection   = __HAL_RCC_GET_USB_SOURCE();
  657              		.loc 1 633 3 is_stmt 1 view .LVU219
-ARM GAS  /tmp/cc8zHcRW.s 			page 24
+ARM GAS  /tmp/ccRlMB7K.s 			page 24
 
 
  658              		.loc 1 633 40 is_stmt 0 view .LVU220
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  691              		.section	.text.HAL_RCCEx_GetPeriphCLKFreq,"ax",%progbits
  692              		.align	1
  693              		.global	HAL_RCCEx_GetPeriphCLKFreq
-ARM GAS  /tmp/cc8zHcRW.s 			page 25
+ARM GAS  /tmp/ccRlMB7K.s 			page 25
 
 
  694              		.syntax unified
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  690:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Check the parameters */
  691:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   assert_param(IS_RCC_PERIPHCLOCK(PeriphClk));
  715              		.loc 1 691 3 view .LVU237
-ARM GAS  /tmp/cc8zHcRW.s 			page 26
+ARM GAS  /tmp/ccRlMB7K.s 			page 26
 
 
  692:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  734:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     }
  735:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     else if(__HAL_RCC_GET_PLL_OSCSOURCE() == RCC_PLLSOURCE_HSE)   /* HSE ? */
  728              		.loc 1 735 10 is_stmt 1 view .LVU243
-ARM GAS  /tmp/cc8zHcRW.s 			page 27
+ARM GAS  /tmp/ccRlMB7K.s 			page 27
 
 
  729              		.loc 1 735 13 is_stmt 0 view .LVU244
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  764 004c DFE810F0 		tbh	[pc, r0, lsl #1]
  765              	.L56:
  766 0050 CB00     		.2byte	(.L60-.L56)/2
-ARM GAS  /tmp/cc8zHcRW.s 			page 28
+ARM GAS  /tmp/ccRlMB7K.s 			page 28
 
 
  767 0052 ED00     		.2byte	(.L59-.L56)/2
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  814              		.loc 1 699 54 discriminator 1 view .LVU260
  815 00a4 B3F5807F 		cmp	r3, #256
  816 00a8 00F07D82 		beq	.L104
-ARM GAS  /tmp/cc8zHcRW.s 			page 29
+ARM GAS  /tmp/ccRlMB7K.s 			page 29
 
 
  817              	.L47:
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  737:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  857              		.loc 1 737 10 is_stmt 0 view .LVU275
  858 00e6 714B     		ldr	r3, .L170
-ARM GAS  /tmp/cc8zHcRW.s 			page 30
+ARM GAS  /tmp/ccRlMB7K.s 			page 30
 
 
  859 00e8 1A68     		ldr	r2, [r3]
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  793:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  794:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         frequency = HAL_RCC_GetSysClockFreq();
  795:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 31
+ARM GAS  /tmp/ccRlMB7K.s 			page 31
 
 
  796:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if((HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY)) && (srcclk == RCC_USART2CLKSOURCE_HSI))
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  850:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  851:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         frequency = HAL_RCC_GetSysClockFreq();
  852:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 32
+ARM GAS  /tmp/ccRlMB7K.s 			page 32
 
 
  853:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if((HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY)) && (srcclk == RCC_UART4CLKSOURCE_HSI))
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  907:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  908:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         frequency = HAL_RCC_GetSysClockFreq();
  909:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 33
+ARM GAS  /tmp/ccRlMB7K.s 			page 33
 
 
  910:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if((HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY)) && (srcclk == RCC_LPUART1CLKSOURCE_HSI))
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  953:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  954:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         frequency = HAL_RCC_GetPCLK1Freq();
  955:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 34
+ARM GAS  /tmp/ccRlMB7K.s 			page 34
 
 
  956:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if(srcclk == RCC_I2C2CLKSOURCE_SYSCLK)
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  967:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         /* nothing to do: frequency already initialized to 0 */
  968:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  969:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       break;
-ARM GAS  /tmp/cc8zHcRW.s 			page 35
+ARM GAS  /tmp/ccRlMB7K.s 			page 35
 
 
  970:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1024:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
 1025:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     case RCC_PERIPHCLK_LPTIM1:
 1026:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       /* Get the current LPTIM1 source */
-ARM GAS  /tmp/cc8zHcRW.s 			page 36
+ARM GAS  /tmp/ccRlMB7K.s 			page 36
 
 
 1027:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       srcclk = __HAL_RCC_GET_LPTIM1_SOURCE();
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  962              	.LVL47:
  963              		.loc 1 1041 15 view .LVU311
  964 018a 10F00200 		ands	r0, r0, #2
-ARM GAS  /tmp/cc8zHcRW.s 			page 37
+ARM GAS  /tmp/ccRlMB7K.s 			page 37
 
 
  965 018e 00F01582 		beq	.L45
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1069:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         }
 1070:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
 1071:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if(srcclk == RCC_SAI1CLKSOURCE_EXT)
-ARM GAS  /tmp/cc8zHcRW.s 			page 38
+ARM GAS  /tmp/ccRlMB7K.s 			page 38
 
 
 1072:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1126:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       /* Get the current FDCANx source */
 1127:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       srcclk = __HAL_RCC_GET_FDCAN_SOURCE();
 1128:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/cc8zHcRW.s 			page 39
+ARM GAS  /tmp/ccRlMB7K.s 			page 39
 
 
 1129:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       if(srcclk == RCC_FDCANCLKSOURCE_PCLK1)
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1004 01cc D2F89800 		ldr	r0, [r2, #152]
  1005              	.LVL53:
  1006              		.loc 1 1166 14 view .LVU325
-ARM GAS  /tmp/cc8zHcRW.s 			page 40
+ARM GAS  /tmp/ccRlMB7K.s 			page 40
 
 
  1007 01d0 10F00200 		ands	r0, r0, #2
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1047 01fe 02D0     		beq	.L73
  769:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1048              		.loc 1 769 56 discriminator 1 view .LVU341
-ARM GAS  /tmp/cc8zHcRW.s 			page 41
+ARM GAS  /tmp/ccRlMB7K.s 			page 41
 
 
  1049 0200 022B     		cmp	r3, #2
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1089              		.loc 1 788 7 is_stmt 1 view .LVU355
  788:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1090              		.loc 1 788 9 is_stmt 0 view .LVU356
-ARM GAS  /tmp/cc8zHcRW.s 			page 42
+ARM GAS  /tmp/ccRlMB7K.s 			page 42
 
 
  1091 0230 13F00C03 		ands	r3, r3, #12
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1130              	.LVL70:
  790:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1131              		.loc 1 790 21 view .LVU372
-ARM GAS  /tmp/cc8zHcRW.s 			page 43
+ARM GAS  /tmp/ccRlMB7K.s 			page 43
 
 
  1132 0266 A9E1     		b	.L45
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  828:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1171              		.loc 1 828 12 is_stmt 1 view .LVU388
  828:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/cc8zHcRW.s 			page 44
+ARM GAS  /tmp/ccRlMB7K.s 			page 44
 
 
  1172              		.loc 1 828 16 is_stmt 0 view .LVU389
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  845:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1214              		.loc 1 845 9 is_stmt 0 view .LVU402
  1215 02c4 13F0C003 		ands	r3, r3, #192
-ARM GAS  /tmp/cc8zHcRW.s 			page 45
+ARM GAS  /tmp/ccRlMB7K.s 			page 45
 
 
  1216              	.LVL83:
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  847:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1255              		.loc 1 847 21 view .LVU418
  1256 02fa 5FE1     		b	.L45
-ARM GAS  /tmp/cc8zHcRW.s 			page 46
+ARM GAS  /tmp/ccRlMB7K.s 			page 46
 
 
  1257              	.LVL87:
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1295              		.loc 1 914 12 is_stmt 1 view .LVU434
  914:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1296              		.loc 1 914 16 is_stmt 0 view .LVU435
-ARM GAS  /tmp/cc8zHcRW.s 			page 47
+ARM GAS  /tmp/ccRlMB7K.s 			page 47
 
 
  1297 0326 9D4A     		ldr	r2, .L172
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  933:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1337              		.loc 1 933 12 is_stmt 1 view .LVU450
  933:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/cc8zHcRW.s 			page 48
+ARM GAS  /tmp/ccRlMB7K.s 			page 48
 
 
  1338              		.loc 1 933 14 is_stmt 0 view .LVU451
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1378              	.LVL107:
  954:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1379              		.loc 1 954 21 view .LVU466
-ARM GAS  /tmp/cc8zHcRW.s 			page 49
+ARM GAS  /tmp/ccRlMB7K.s 			page 49
 
 
  1380 0386 19E1     		b	.L45
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  686:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t srcclk;
  1419              		.loc 1 686 12 view .LVU482
  1420 03b4 0020     		movs	r0, #0
-ARM GAS  /tmp/cc8zHcRW.s 			page 50
+ARM GAS  /tmp/ccRlMB7K.s 			page 50
 
 
  1421 03b6 01E1     		b	.L45
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1062:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1460              		.loc 1 1062 14 is_stmt 0 view .LVU498
  1461 03d6 B3F5801F 		cmp	r3, #1048576
-ARM GAS  /tmp/cc8zHcRW.s 			page 51
+ARM GAS  /tmp/ccRlMB7K.s 			page 51
 
 
  1462 03da 12D0     		beq	.L162
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1501 040a D868     		ldr	r0, [r3, #12]
  1502              	.LVL131:
 1064:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         {
-ARM GAS  /tmp/cc8zHcRW.s 			page 52
+ARM GAS  /tmp/ccRlMB7K.s 			page 52
 
 
  1503              		.loc 1 1064 11 view .LVU514
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1541              		.loc 1 1094 9 view .LVU530
  1542 0438 12D0     		beq	.L163
 1098:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/cc8zHcRW.s 			page 53
+ARM GAS  /tmp/ccRlMB7K.s 			page 53
 
 
  1543              		.loc 1 1098 12 is_stmt 1 view .LVU531
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1582 046a 03F50433 		add	r3, r3, #135168
  1583              	.LVL145:
 1100:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****         {
-ARM GAS  /tmp/cc8zHcRW.s 			page 54
+ARM GAS  /tmp/ccRlMB7K.s 			page 54
 
 
  1584              		.loc 1 1100 12 view .LVU547
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1129:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  1623              		.loc 1 1129 7 is_stmt 1 view .LVU563
 1129:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/cc8zHcRW.s 			page 55
+ARM GAS  /tmp/ccRlMB7K.s 			page 55
 
 
  1624              		.loc 1 1129 9 is_stmt 0 view .LVU564
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1663              		.loc 1 1142 11 is_stmt 1 view .LVU579
 1142:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****           frequency = (pllvco * plln) / (((READ_BIT(RCC->PLLCFGR, RCC_PLLCFGR_PLLQ) >> RCC_PLLCFGR_
  1664              		.loc 1 1142 18 is_stmt 0 view .LVU580
-ARM GAS  /tmp/cc8zHcRW.s 			page 56
+ARM GAS  /tmp/ccRlMB7K.s 			page 56
 
 
  1665 04c8 D868     		ldr	r0, [r3, #12]
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1703              		.loc 1 1164 29 is_stmt 0 view .LVU596
  1704 04f0 02FB00F0 		mul	r0, r2, r0
  1705              	.LVL169:
-ARM GAS  /tmp/cc8zHcRW.s 			page 57
+ARM GAS  /tmp/ccRlMB7K.s 			page 57
 
 
 1164:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1188:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       else if( (HAL_IS_BIT_SET(RCC->CRRCR, RCC_CRRCR_HSI48RDY)) && (srcclk == RCC_RNGCLKSOURCE_HSI4
  1733              		.loc 1 1188 12 is_stmt 1 view .LVU608
  1734              		.loc 1 1188 17 is_stmt 0 view .LVU609
-ARM GAS  /tmp/cc8zHcRW.s 			page 58
+ARM GAS  /tmp/ccRlMB7K.s 			page 58
 
 
  1735 0514 214A     		ldr	r2, .L172
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1186:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1777              		.loc 1 1186 19 view .LVU625
  1778 0544 B0FBF3F0 		udiv	r0, r0, r3
-ARM GAS  /tmp/cc8zHcRW.s 			page 59
+ARM GAS  /tmp/ccRlMB7K.s 			page 59
 
 
  1779              	.LVL183:
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1797 055a B3F1005F 		cmp	r3, #536870912
  1798 055e 1FD0     		beq	.L169
  686:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t srcclk;
-ARM GAS  /tmp/cc8zHcRW.s 			page 60
+ARM GAS  /tmp/ccRlMB7K.s 			page 60
 
 
  1799              		.loc 1 686 12 view .LVU634
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1275:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       /* Get the current QSPI source */
 1276:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       srcclk = __HAL_RCC_GET_QSPI_SOURCE();
 1277:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       
-ARM GAS  /tmp/cc8zHcRW.s 			page 61
+ARM GAS  /tmp/ccRlMB7K.s 			page 61
 
 
 1278:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       if(srcclk == RCC_QSPICLKSOURCE_PLL)  /* PLL ? */
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1821              		.loc 1 1207 18 is_stmt 0 view .LVU643
  1822 0574 D968     		ldr	r1, [r3, #12]
 1207:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****           pllp = READ_BIT(RCC->PLLCFGR, RCC_PLLCFGR_PLLPDIV) >> RCC_PLLCFGR_PLLPDIV_Pos;
-ARM GAS  /tmp/cc8zHcRW.s 			page 62
+ARM GAS  /tmp/ccRlMB7K.s 			page 62
 
 
  1823              		.loc 1 1207 16 view .LVU644
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1862 0598 F8E7     		b	.L103
  1863              	.L173:
  1864 059a 00BF     		.align	2
-ARM GAS  /tmp/cc8zHcRW.s 			page 63
+ARM GAS  /tmp/ccRlMB7K.s 			page 63
 
 
  1865              	.L172:
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  771:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1908              		.loc 1 771 19 view .LVU671
  1909 05be 1B48     		ldr	r0, .L174+4
-ARM GAS  /tmp/cc8zHcRW.s 			page 64
+ARM GAS  /tmp/ccRlMB7K.s 			page 64
 
 
  1910              	.LVL209:
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1953              	.L121:
  962:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
  1954              		.loc 1 962 19 view .LVU683
-ARM GAS  /tmp/cc8zHcRW.s 			page 65
+ARM GAS  /tmp/ccRlMB7K.s 			page 65
 
 
  1955 05f4 0D48     		ldr	r0, .L174+4
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  1998              	.LVL219:
  1999              	.L129:
 1114:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/cc8zHcRW.s 			page 66
+ARM GAS  /tmp/ccRlMB7K.s 			page 66
 
 
  2000              		.loc 1 1114 19 view .LVU695
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1320:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     This subsection provides a set of functions allowing to control the
 1321:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     activation or deactivation of LSE CSS,
 1322:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     Low speed clock output and clock after wake-up from STOP mode.
-ARM GAS  /tmp/cc8zHcRW.s 			page 67
+ARM GAS  /tmp/ccRlMB7K.s 			page 67
 
 
 1323:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** @endverbatim
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1346:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   CLEAR_BIT(RCC->BDCR, RCC_BDCR_LSECSSON) ;
  2072              		.loc 1 1346 3 view .LVU704
  2073 0000 054B     		ldr	r3, .L180
-ARM GAS  /tmp/cc8zHcRW.s 			page 68
+ARM GAS  /tmp/ccRlMB7K.s 			page 68
 
 
  2074 0002 D3F89020 		ldr	r2, [r3, #144]
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1364:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
 1365:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Enable IT on EXTI Line 19 */
 1366:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   __HAL_RCC_LSECSS_EXTI_ENABLE_IT();
-ARM GAS  /tmp/cc8zHcRW.s 			page 69
+ARM GAS  /tmp/ccRlMB7K.s 			page 69
 
 
  2113              		.loc 1 1366 3 view .LVU710
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2143              		@ frame_needed = 0, uses_anonymous_args = 0
  2144              		@ link register save eliminated.
 1393:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* NOTE : This function should not be modified, when the callback is needed,
-ARM GAS  /tmp/cc8zHcRW.s 			page 70
+ARM GAS  /tmp/ccRlMB7K.s 			page 70
 
 
 1394:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****             the @ref HAL_RCCEx_LSECSS_Callback should be implemented in the user file
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2190              	.L190:
  2191 001c 00100240 		.word	1073876992
  2192              		.cfi_endproc
-ARM GAS  /tmp/cc8zHcRW.s 			page 71
+ARM GAS  /tmp/ccRlMB7K.s 			page 71
 
 
  2193              	.LFE335:
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2232              		.loc 1 1413 3 view .LVU729
 1414:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
 1415:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* LSCO Pin Clock Enable */
-ARM GAS  /tmp/cc8zHcRW.s 			page 72
+ARM GAS  /tmp/ccRlMB7K.s 			page 72
 
 
 1416:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   __LSCO_CLK_ENABLE();
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2274              		.loc 1 1428 5 is_stmt 1 view .LVU748
  2275              	.LBB6:
  2276              		.loc 1 1428 5 view .LVU749
-ARM GAS  /tmp/cc8zHcRW.s 			page 73
+ARM GAS  /tmp/ccRlMB7K.s 			page 73
 
 
  2277              		.loc 1 1428 5 view .LVU750
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1441:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     HAL_PWR_DisableBkUpAccess();
 1442:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   }
 1443:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   if(pwrclkchanged == SET)
-ARM GAS  /tmp/cc8zHcRW.s 			page 74
+ARM GAS  /tmp/ccRlMB7K.s 			page 74
 
 
  2318              		.loc 1 1443 3 is_stmt 1 view .LVU763
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2361 009e 00BF     		.align	2
  2362              	.L203:
  2363 00a0 00100240 		.word	1073876992
-ARM GAS  /tmp/cc8zHcRW.s 			page 75
+ARM GAS  /tmp/ccRlMB7K.s 			page 75
 
 
  2364 00a4 00700040 		.word	1073770496
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2406 0016 9A65     		str	r2, [r3, #88]
  2407              		.loc 1 1461 5 view .LVU783
  2408 0018 9B6D     		ldr	r3, [r3, #88]
-ARM GAS  /tmp/cc8zHcRW.s 			page 76
+ARM GAS  /tmp/ccRlMB7K.s 			page 76
 
 
  2409 001a 03F08053 		and	r3, r3, #268435456
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2444 0040 54B9     		cbnz	r4, .L215
  2445              	.L205:
 1480:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/cc8zHcRW.s 			page 77
+ARM GAS  /tmp/ccRlMB7K.s 			page 77
 
 
 1481:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     __HAL_RCC_PWR_CLK_DISABLE();
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2490              	.LFE338:
  2492              		.section	.text.HAL_RCCEx_CRSConfig,"ax",%progbits
  2493              		.align	1
-ARM GAS  /tmp/cc8zHcRW.s 			page 78
+ARM GAS  /tmp/ccRlMB7K.s 			page 78
 
 
  2494              		.global	HAL_RCCEx_CRSConfig
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1531:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****            in changing synchronization configuration and call again HAL_RCCEx_CRSConfig.
 1532:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****            Note: When the SYNC event is detected during the downcounting phase (before reaching the
 1533:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****            it means that the actual frequency is lower than the target (and so, that the TRIM value
-ARM GAS  /tmp/cc8zHcRW.s 			page 79
+ARM GAS  /tmp/ccRlMB7K.s 			page 79
 
 
 1534:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****            incremented), while when it is detected during the upcounting phase it means that the ac
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1576:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   __HAL_RCC_CRS_FORCE_RESET();
  2514              		.loc 1 1576 3 view .LVU814
  2515 0000 104B     		ldr	r3, .L219
-ARM GAS  /tmp/cc8zHcRW.s 			page 80
+ARM GAS  /tmp/ccRlMB7K.s 			page 80
 
 
  2516 0002 9A6B     		ldr	r2, [r3, #56]
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2555 0030 4169     		ldr	r1, [r0, #20]
  2556 0032 42EA0122 		orr	r2, r2, r1, lsl #8
  2557 0036 1A60     		str	r2, [r3]
-ARM GAS  /tmp/cc8zHcRW.s 			page 81
+ARM GAS  /tmp/ccRlMB7K.s 			page 81
 
 
  2558              	.LVL252:
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2599              	.LFE340:
  2601              		.section	.text.HAL_RCCEx_CRSGetSynchronizationInfo,"ax",%progbits
  2602              		.align	1
-ARM GAS  /tmp/cc8zHcRW.s 			page 82
+ARM GAS  /tmp/ccRlMB7K.s 			page 82
 
 
  2603              		.global	HAL_RCCEx_CRSGetSynchronizationInfo
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1627:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Get Frequency error direction */
 1628:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   pSynchroInfo->FreqErrorDirection = (READ_BIT(CRS->ISR, CRS_ISR_FEDIR));
  2638              		.loc 1 1628 3 is_stmt 1 view .LVU849
-ARM GAS  /tmp/cc8zHcRW.s 			page 83
+ARM GAS  /tmp/ccRlMB7K.s 			page 83
 
 
  2639              		.loc 1 1628 39 is_stmt 0 view .LVU850
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1648:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t crsstatus = RCC_CRS_NONE;
  2676              		.loc 1 1648 3 is_stmt 1 view .LVU855
  2677              	.LVL255:
-ARM GAS  /tmp/cc8zHcRW.s 			page 84
+ARM GAS  /tmp/ccRlMB7K.s 			page 84
 
 
 1649:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t tickstart;
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1664:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     /* Check CRS SYNCOK flag  */
 1665:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     if(__HAL_RCC_CRS_GET_FLAG(RCC_CRS_FLAG_SYNCOK))
 1666:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     {
-ARM GAS  /tmp/cc8zHcRW.s 			page 85
+ARM GAS  /tmp/ccRlMB7K.s 			page 85
 
 
 1667:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       /* CRS SYNC event OK */
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1720:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   } while(RCC_CRS_NONE == crsstatus);
  2717              		.loc 1 1720 24 view .LVU871
  2718 0022 002C     		cmp	r4, #0
-ARM GAS  /tmp/cc8zHcRW.s 			page 86
+ARM GAS  /tmp/ccRlMB7K.s 			page 86
 
 
  2719 0024 3DD1     		bne	.L239
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2756              		.loc 1 1678 17 is_stmt 0 view .LVU888
  2757 004a 44F00404 		orr	r4, r4, #4
  2758              	.LVL267:
-ARM GAS  /tmp/cc8zHcRW.s 			page 87
+ARM GAS  /tmp/ccRlMB7K.s 			page 87
 
 
 1681:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     }
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2795 0072 44F00804 		orr	r4, r4, #8
  2796              	.LVL269:
 1701:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/cc8zHcRW.s 			page 88
+ARM GAS  /tmp/ccRlMB7K.s 			page 88
 
 
  2797              		.loc 1 1701 7 is_stmt 1 view .LVU907
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2833              		.loc 1 1718 7 discriminator 2 view .LVU925
  2834 009a 034B     		ldr	r3, .L241
  2835 009c 0822     		movs	r2, #8
-ARM GAS  /tmp/cc8zHcRW.s 			page 89
+ARM GAS  /tmp/ccRlMB7K.s 			page 89
 
 
  2836 009e DA60     		str	r2, [r3, #12]
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1752:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****     HAL_RCCEx_CRS_SyncWarnCallback();
 1753:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   }
 1754:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   /* Check CRS Expected SYNC flag  */
-ARM GAS  /tmp/cc8zHcRW.s 			page 90
+ARM GAS  /tmp/ccRlMB7K.s 			page 90
 
 
 1755:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   else if(((itflags & RCC_CRS_FLAG_ESYNC) != 0U) && ((itsources & RCC_CRS_IT_ESYNC) != 0U))
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2871              		.section	.text.HAL_RCCEx_CRS_SyncWarnCallback,"ax",%progbits
  2872              		.align	1
  2873              		.weak	HAL_RCCEx_CRS_SyncWarnCallback
-ARM GAS  /tmp/cc8zHcRW.s 			page 91
+ARM GAS  /tmp/ccRlMB7K.s 			page 91
 
 
  2874              		.syntax unified
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2910              		.align	1
  2911              		.weak	HAL_RCCEx_CRS_ErrorCallback
  2912              		.syntax unified
-ARM GAS  /tmp/cc8zHcRW.s 			page 92
+ARM GAS  /tmp/ccRlMB7K.s 			page 92
 
 
  2913              		.thumb
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  2949              	.LVL273:
 1733:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t itsources = READ_REG(CRS->CR);
  2950              		.loc 1 1733 3 view .LVU940
-ARM GAS  /tmp/cc8zHcRW.s 			page 93
+ARM GAS  /tmp/ccRlMB7K.s 			page 93
 
 
 1733:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****   uint32_t itsources = READ_REG(CRS->CR);
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1768:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
  2990              		.loc 1 1768 7 is_stmt 1 view .LVU956
 1768:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/cc8zHcRW.s 			page 94
+ARM GAS  /tmp/ccRlMB7K.s 			page 94
 
 
  2991              		.loc 1 1768 9 is_stmt 0 view .LVU957
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
 1740:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c **** 
  3031              		.loc 1 1740 5 is_stmt 1 view .LVU972
  3032 0060 084B     		ldr	r3, .L260
-ARM GAS  /tmp/cc8zHcRW.s 			page 95
+ARM GAS  /tmp/ccRlMB7K.s 			page 95
 
 
  3033              	.LVL283:
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  3075              	.L260:
  3076 0084 00200040 		.word	1073750016
  3077              		.cfi_endproc
-ARM GAS  /tmp/cc8zHcRW.s 			page 96
+ARM GAS  /tmp/ccRlMB7K.s 			page 96
 
 
  3078              	.LFE343:
@@ -5714,73 +5714,73 @@ ARM GAS  /tmp/cc8zHcRW.s 			page 1
  3089              		.file 9 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h"
  3090              		.file 10 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h"
  3091              		.file 11 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h"
-ARM GAS  /tmp/cc8zHcRW.s 			page 97
+ARM GAS  /tmp/ccRlMB7K.s 			page 97
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32g4xx_hal_rcc_ex.c
-     /tmp/cc8zHcRW.s:21     .text.HAL_RCCEx_PeriphCLKConfig:00000000 $t
-     /tmp/cc8zHcRW.s:27     .text.HAL_RCCEx_PeriphCLKConfig:00000000 HAL_RCCEx_PeriphCLKConfig
-     /tmp/cc8zHcRW.s:548    .text.HAL_RCCEx_PeriphCLKConfig:000002c8 $d
-     /tmp/cc8zHcRW.s:552    .text.HAL_RCCEx_PeriphCLKConfig:000002d0 $t
-     /tmp/cc8zHcRW.s:566    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 $t
-     /tmp/cc8zHcRW.s:572    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 HAL_RCCEx_GetPeriphCLKConfig
-     /tmp/cc8zHcRW.s:686    .text.HAL_RCCEx_GetPeriphCLKConfig:000000a8 $d
-     /tmp/cc8zHcRW.s:692    .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 $t
-     /tmp/cc8zHcRW.s:698    .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 HAL_RCCEx_GetPeriphCLKFreq
-     /tmp/cc8zHcRW.s:766    .text.HAL_RCCEx_GetPeriphCLKFreq:00000050 $d
-     /tmp/cc8zHcRW.s:799    .text.HAL_RCCEx_GetPeriphCLKFreq:00000090 $t
-     /tmp/cc8zHcRW.s:1195   .text.HAL_RCCEx_GetPeriphCLKFreq:000002ac $d
-     /tmp/cc8zHcRW.s:1202   .text.HAL_RCCEx_GetPeriphCLKFreq:000002b8 $t
-     /tmp/cc8zHcRW.s:1866   .text.HAL_RCCEx_GetPeriphCLKFreq:0000059c $d
-     /tmp/cc8zHcRW.s:1871   .text.HAL_RCCEx_GetPeriphCLKFreq:000005a0 $t
-     /tmp/cc8zHcRW.s:2022   .text.HAL_RCCEx_GetPeriphCLKFreq:00000628 $d
-     /tmp/cc8zHcRW.s:2031   .text.HAL_RCCEx_EnableLSECSS:00000000 $t
-     /tmp/cc8zHcRW.s:2037   .text.HAL_RCCEx_EnableLSECSS:00000000 HAL_RCCEx_EnableLSECSS
-     /tmp/cc8zHcRW.s:2054   .text.HAL_RCCEx_EnableLSECSS:00000010 $d
-     /tmp/cc8zHcRW.s:2059   .text.HAL_RCCEx_DisableLSECSS:00000000 $t
-     /tmp/cc8zHcRW.s:2065   .text.HAL_RCCEx_DisableLSECSS:00000000 HAL_RCCEx_DisableLSECSS
-     /tmp/cc8zHcRW.s:2086   .text.HAL_RCCEx_DisableLSECSS:00000018 $d
-     /tmp/cc8zHcRW.s:2091   .text.HAL_RCCEx_EnableLSECSS_IT:00000000 $t
-     /tmp/cc8zHcRW.s:2097   .text.HAL_RCCEx_EnableLSECSS_IT:00000000 HAL_RCCEx_EnableLSECSS_IT
-     /tmp/cc8zHcRW.s:2127   .text.HAL_RCCEx_EnableLSECSS_IT:0000002c $d
-     /tmp/cc8zHcRW.s:2132   .text.HAL_RCCEx_LSECSS_Callback:00000000 $t
-     /tmp/cc8zHcRW.s:2138   .text.HAL_RCCEx_LSECSS_Callback:00000000 HAL_RCCEx_LSECSS_Callback
-     /tmp/cc8zHcRW.s:2151   .text.HAL_RCCEx_LSECSS_IRQHandler:00000000 $t
-     /tmp/cc8zHcRW.s:2157   .text.HAL_RCCEx_LSECSS_IRQHandler:00000000 HAL_RCCEx_LSECSS_IRQHandler
-     /tmp/cc8zHcRW.s:2191   .text.HAL_RCCEx_LSECSS_IRQHandler:0000001c $d
-     /tmp/cc8zHcRW.s:2196   .text.HAL_RCCEx_EnableLSCO:00000000 $t
-     /tmp/cc8zHcRW.s:2202   .text.HAL_RCCEx_EnableLSCO:00000000 HAL_RCCEx_EnableLSCO
-     /tmp/cc8zHcRW.s:2363   .text.HAL_RCCEx_EnableLSCO:000000a0 $d
-     /tmp/cc8zHcRW.s:2369   .text.HAL_RCCEx_DisableLSCO:00000000 $t
-     /tmp/cc8zHcRW.s:2375   .text.HAL_RCCEx_DisableLSCO:00000000 HAL_RCCEx_DisableLSCO
-     /tmp/cc8zHcRW.s:2487   .text.HAL_RCCEx_DisableLSCO:00000064 $d
-     /tmp/cc8zHcRW.s:2493   .text.HAL_RCCEx_CRSConfig:00000000 $t
-     /tmp/cc8zHcRW.s:2499   .text.HAL_RCCEx_CRSConfig:00000000 HAL_RCCEx_CRSConfig
-     /tmp/cc8zHcRW.s:2568   .text.HAL_RCCEx_CRSConfig:00000044 $d
-     /tmp/cc8zHcRW.s:2574   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:00000000 $t
-     /tmp/cc8zHcRW.s:2580   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:00000000 HAL_RCCEx_CRSSoftwareSynchronizationGenerate
-     /tmp/cc8zHcRW.s:2597   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:0000000c $d
-     /tmp/cc8zHcRW.s:2602   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000000 $t
-     /tmp/cc8zHcRW.s:2608   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000000 HAL_RCCEx_CRSGetSynchronizationInfo
-     /tmp/cc8zHcRW.s:2649   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000020 $d
-     /tmp/cc8zHcRW.s:2654   .text.HAL_RCCEx_CRSWaitSynchronization:00000000 $t
-     /tmp/cc8zHcRW.s:2660   .text.HAL_RCCEx_CRSWaitSynchronization:00000000 HAL_RCCEx_CRSWaitSynchronization
-     /tmp/cc8zHcRW.s:2848   .text.HAL_RCCEx_CRSWaitSynchronization:000000a8 $d
-     /tmp/cc8zHcRW.s:2853   .text.HAL_RCCEx_CRS_SyncOkCallback:00000000 $t
-     /tmp/cc8zHcRW.s:2859   .text.HAL_RCCEx_CRS_SyncOkCallback:00000000 HAL_RCCEx_CRS_SyncOkCallback
-     /tmp/cc8zHcRW.s:2872   .text.HAL_RCCEx_CRS_SyncWarnCallback:00000000 $t
-     /tmp/cc8zHcRW.s:2878   .text.HAL_RCCEx_CRS_SyncWarnCallback:00000000 HAL_RCCEx_CRS_SyncWarnCallback
-     /tmp/cc8zHcRW.s:2891   .text.HAL_RCCEx_CRS_ExpectedSyncCallback:00000000 $t
-     /tmp/cc8zHcRW.s:2897   .text.HAL_RCCEx_CRS_ExpectedSyncCallback:00000000 HAL_RCCEx_CRS_ExpectedSyncCallback
-     /tmp/cc8zHcRW.s:2910   .text.HAL_RCCEx_CRS_ErrorCallback:00000000 $t
-ARM GAS  /tmp/cc8zHcRW.s 			page 98
+     /tmp/ccRlMB7K.s:21     .text.HAL_RCCEx_PeriphCLKConfig:00000000 $t
+     /tmp/ccRlMB7K.s:27     .text.HAL_RCCEx_PeriphCLKConfig:00000000 HAL_RCCEx_PeriphCLKConfig
+     /tmp/ccRlMB7K.s:548    .text.HAL_RCCEx_PeriphCLKConfig:000002c8 $d
+     /tmp/ccRlMB7K.s:552    .text.HAL_RCCEx_PeriphCLKConfig:000002d0 $t
+     /tmp/ccRlMB7K.s:566    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 $t
+     /tmp/ccRlMB7K.s:572    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 HAL_RCCEx_GetPeriphCLKConfig
+     /tmp/ccRlMB7K.s:686    .text.HAL_RCCEx_GetPeriphCLKConfig:000000a8 $d
+     /tmp/ccRlMB7K.s:692    .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 $t
+     /tmp/ccRlMB7K.s:698    .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 HAL_RCCEx_GetPeriphCLKFreq
+     /tmp/ccRlMB7K.s:766    .text.HAL_RCCEx_GetPeriphCLKFreq:00000050 $d
+     /tmp/ccRlMB7K.s:799    .text.HAL_RCCEx_GetPeriphCLKFreq:00000090 $t
+     /tmp/ccRlMB7K.s:1195   .text.HAL_RCCEx_GetPeriphCLKFreq:000002ac $d
+     /tmp/ccRlMB7K.s:1202   .text.HAL_RCCEx_GetPeriphCLKFreq:000002b8 $t
+     /tmp/ccRlMB7K.s:1866   .text.HAL_RCCEx_GetPeriphCLKFreq:0000059c $d
+     /tmp/ccRlMB7K.s:1871   .text.HAL_RCCEx_GetPeriphCLKFreq:000005a0 $t
+     /tmp/ccRlMB7K.s:2022   .text.HAL_RCCEx_GetPeriphCLKFreq:00000628 $d
+     /tmp/ccRlMB7K.s:2031   .text.HAL_RCCEx_EnableLSECSS:00000000 $t
+     /tmp/ccRlMB7K.s:2037   .text.HAL_RCCEx_EnableLSECSS:00000000 HAL_RCCEx_EnableLSECSS
+     /tmp/ccRlMB7K.s:2054   .text.HAL_RCCEx_EnableLSECSS:00000010 $d
+     /tmp/ccRlMB7K.s:2059   .text.HAL_RCCEx_DisableLSECSS:00000000 $t
+     /tmp/ccRlMB7K.s:2065   .text.HAL_RCCEx_DisableLSECSS:00000000 HAL_RCCEx_DisableLSECSS
+     /tmp/ccRlMB7K.s:2086   .text.HAL_RCCEx_DisableLSECSS:00000018 $d
+     /tmp/ccRlMB7K.s:2091   .text.HAL_RCCEx_EnableLSECSS_IT:00000000 $t
+     /tmp/ccRlMB7K.s:2097   .text.HAL_RCCEx_EnableLSECSS_IT:00000000 HAL_RCCEx_EnableLSECSS_IT
+     /tmp/ccRlMB7K.s:2127   .text.HAL_RCCEx_EnableLSECSS_IT:0000002c $d
+     /tmp/ccRlMB7K.s:2132   .text.HAL_RCCEx_LSECSS_Callback:00000000 $t
+     /tmp/ccRlMB7K.s:2138   .text.HAL_RCCEx_LSECSS_Callback:00000000 HAL_RCCEx_LSECSS_Callback
+     /tmp/ccRlMB7K.s:2151   .text.HAL_RCCEx_LSECSS_IRQHandler:00000000 $t
+     /tmp/ccRlMB7K.s:2157   .text.HAL_RCCEx_LSECSS_IRQHandler:00000000 HAL_RCCEx_LSECSS_IRQHandler
+     /tmp/ccRlMB7K.s:2191   .text.HAL_RCCEx_LSECSS_IRQHandler:0000001c $d
+     /tmp/ccRlMB7K.s:2196   .text.HAL_RCCEx_EnableLSCO:00000000 $t
+     /tmp/ccRlMB7K.s:2202   .text.HAL_RCCEx_EnableLSCO:00000000 HAL_RCCEx_EnableLSCO
+     /tmp/ccRlMB7K.s:2363   .text.HAL_RCCEx_EnableLSCO:000000a0 $d
+     /tmp/ccRlMB7K.s:2369   .text.HAL_RCCEx_DisableLSCO:00000000 $t
+     /tmp/ccRlMB7K.s:2375   .text.HAL_RCCEx_DisableLSCO:00000000 HAL_RCCEx_DisableLSCO
+     /tmp/ccRlMB7K.s:2487   .text.HAL_RCCEx_DisableLSCO:00000064 $d
+     /tmp/ccRlMB7K.s:2493   .text.HAL_RCCEx_CRSConfig:00000000 $t
+     /tmp/ccRlMB7K.s:2499   .text.HAL_RCCEx_CRSConfig:00000000 HAL_RCCEx_CRSConfig
+     /tmp/ccRlMB7K.s:2568   .text.HAL_RCCEx_CRSConfig:00000044 $d
+     /tmp/ccRlMB7K.s:2574   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:00000000 $t
+     /tmp/ccRlMB7K.s:2580   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:00000000 HAL_RCCEx_CRSSoftwareSynchronizationGenerate
+     /tmp/ccRlMB7K.s:2597   .text.HAL_RCCEx_CRSSoftwareSynchronizationGenerate:0000000c $d
+     /tmp/ccRlMB7K.s:2602   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000000 $t
+     /tmp/ccRlMB7K.s:2608   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000000 HAL_RCCEx_CRSGetSynchronizationInfo
+     /tmp/ccRlMB7K.s:2649   .text.HAL_RCCEx_CRSGetSynchronizationInfo:00000020 $d
+     /tmp/ccRlMB7K.s:2654   .text.HAL_RCCEx_CRSWaitSynchronization:00000000 $t
+     /tmp/ccRlMB7K.s:2660   .text.HAL_RCCEx_CRSWaitSynchronization:00000000 HAL_RCCEx_CRSWaitSynchronization
+     /tmp/ccRlMB7K.s:2848   .text.HAL_RCCEx_CRSWaitSynchronization:000000a8 $d
+     /tmp/ccRlMB7K.s:2853   .text.HAL_RCCEx_CRS_SyncOkCallback:00000000 $t
+     /tmp/ccRlMB7K.s:2859   .text.HAL_RCCEx_CRS_SyncOkCallback:00000000 HAL_RCCEx_CRS_SyncOkCallback
+     /tmp/ccRlMB7K.s:2872   .text.HAL_RCCEx_CRS_SyncWarnCallback:00000000 $t
+     /tmp/ccRlMB7K.s:2878   .text.HAL_RCCEx_CRS_SyncWarnCallback:00000000 HAL_RCCEx_CRS_SyncWarnCallback
+     /tmp/ccRlMB7K.s:2891   .text.HAL_RCCEx_CRS_ExpectedSyncCallback:00000000 $t
+     /tmp/ccRlMB7K.s:2897   .text.HAL_RCCEx_CRS_ExpectedSyncCallback:00000000 HAL_RCCEx_CRS_ExpectedSyncCallback
+     /tmp/ccRlMB7K.s:2910   .text.HAL_RCCEx_CRS_ErrorCallback:00000000 $t
+ARM GAS  /tmp/ccRlMB7K.s 			page 98
 
 
-     /tmp/cc8zHcRW.s:2916   .text.HAL_RCCEx_CRS_ErrorCallback:00000000 HAL_RCCEx_CRS_ErrorCallback
-     /tmp/cc8zHcRW.s:2931   .text.HAL_RCCEx_CRS_IRQHandler:00000000 $t
-     /tmp/cc8zHcRW.s:2937   .text.HAL_RCCEx_CRS_IRQHandler:00000000 HAL_RCCEx_CRS_IRQHandler
-     /tmp/cc8zHcRW.s:3076   .text.HAL_RCCEx_CRS_IRQHandler:00000084 $d
+     /tmp/ccRlMB7K.s:2916   .text.HAL_RCCEx_CRS_ErrorCallback:00000000 HAL_RCCEx_CRS_ErrorCallback
+     /tmp/ccRlMB7K.s:2931   .text.HAL_RCCEx_CRS_IRQHandler:00000000 $t
+     /tmp/ccRlMB7K.s:2937   .text.HAL_RCCEx_CRS_IRQHandler:00000000 HAL_RCCEx_CRS_IRQHandler
+     /tmp/ccRlMB7K.s:3076   .text.HAL_RCCEx_CRS_IRQHandler:00000084 $d
 
 UNDEFINED SYMBOLS
 HAL_GetTick
