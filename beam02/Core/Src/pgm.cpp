@@ -10,6 +10,7 @@
 #include <math.h>
 #include <cstdio>
 
+
 //#include "arm_math.h"
 /*
 extern DAC_HandleTypeDef hdac;
@@ -40,6 +41,11 @@ template <int size, typename T> struct Buf {
   const T ecart_type() const { return sqrtf(var/size);  }
   const T head() const { return buffer[p]; }
 };
+
+FATFS fs;
+FIL wav_file;
+UINT bytes_written;
+uint32_t total_data_bytes = 0;
 
 const float speed_sound_m_sec = 340.;
 const float inter_like_dist = 0.1;

@@ -1,4 +1,0 @@
-../Core/Src/main.c:60:6:HAL_ADC_ConvCpltCallback1	1
-../Core/Src/main.c:150:6:SystemClock_Config	3
-../Core/Src/main.c:97:5:main	13
-../Core/Src/main.c:476:6:Error_Handler	1

@@ -7,6 +7,10 @@ J'ai le mcu STM32F407ZGT6
 
   ( ici : /mnt/hd3/users/Louis/STM32CubeMX/jre/bin/java -jar /mnt/hd3/users/Louis/STM32CubeMX/STM32CubeMX )
 
+  dans cubemx,
+     project manager
+        spécifier toolchain : makefile
+
   ouvrir beam02/beam02.ioc ( c'est le seul qui fonctionne parmi les 4 dossiers )
   => generate code
 

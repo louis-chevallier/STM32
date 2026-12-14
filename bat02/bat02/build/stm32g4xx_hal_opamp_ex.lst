@@ -1,0 +1,1799 @@
+ARM GAS  /tmp/cc5AZydg.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32g4xx_hal_opamp_ex.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c"
+  20              		.section	.text.HAL_OPAMPEx_SelfCalibrateAll,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_OPAMPEx_SelfCalibrateAll
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_OPAMPEx_SelfCalibrateAll:
+  28              	.LVL0:
+  29              	.LFB329:
+   1:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /**
+   2:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   ******************************************************************************
+   3:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @file    stm32g4xx_hal_opamp_ex.c
+   4:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @author  MCD Application Team
+   5:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @brief   Extended OPAMP HAL module driver.
+   6:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+   7:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *          This file provides firmware functions to manage the following
+   8:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *          functionalities of the operational amplifiers peripheral:
+   9:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *           + Extended Initialization and de-initialization functions
+  10:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *           + Extended Peripheral Control functions
+  11:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+  12:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   @verbatim
+  13:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   ******************************************************************************
+  14:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @attention
+  15:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+  16:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * Copyright (c) 2019 STMicroelectronics.
+  17:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * All rights reserved.
+  18:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+  19:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  20:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * in the root directory of this software component.
+  21:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  22:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+  23:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   ******************************************************************************
+  24:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  25:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  26:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Includes ------------------------------------------------------------------*/
+  27:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #include "stm32g4xx_hal.h"
+  28:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  29:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /** @addtogroup STM32G4xx_HAL_Driver
+ARM GAS  /tmp/cc5AZydg.s 			page 2
+
+
+  30:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @{
+  31:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  32:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  33:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined (OPAMP1) || defined (OPAMP2) || defined (OPAMP3) || defined (OPAMP4) || defined (OPAMP5
+  34:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #ifdef HAL_OPAMP_MODULE_ENABLED
+  35:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  36:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /** @defgroup OPAMPEx OPAMPEx
+  37:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @brief OPAMP Extended HAL module driver
+  38:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @{
+  39:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  40:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  41:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  42:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Private typedef -----------------------------------------------------------*/
+  43:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Private define ------------------------------------------------------------*/
+  44:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Private macro -------------------------------------------------------------*/
+  45:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Private variables ---------------------------------------------------------*/
+  46:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Private function prototypes -----------------------------------------------*/
+  47:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /* Exported functions --------------------------------------------------------*/
+  48:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  49:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /** @defgroup OPAMPEx_Exported_Functions OPAMP Extended Exported Functions
+  50:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @{
+  51:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  52:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  53:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  54:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /** @defgroup OPAMPEx_Exported_Functions_Group1 Extended Input and Output operation functions
+  55:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @brief    Extended Self calibration functions
+  56:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *
+  57:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** @verbatim
+  58:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****  ===============================================================================
+  59:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****               ##### Extended IO operation functions #####
+  60:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****  ===============================================================================
+  61:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   [..]
+  62:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       (+) OPAMP Self calibration.
+  63:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  64:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** @endverbatim
+  65:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @{
+  66:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  67:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  68:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** /**
+  69:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @brief  Run the self calibration of up to 6 OPAMPs in parallel.
+  70:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @note   Calibration is performed in the mode specified in OPAMP init
+  71:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *         structure (mode normal or high-speed).
+  72:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp1 handle
+  73:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp2 handle
+  74:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp3 handle
+  75:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp4 handle  (1)
+  76:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp5 handle  (1)
+  77:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @param  hopamp6 handle  (1)
+  78:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   *         (1) Parameter not present on STM32GBK1CB/STM32G411xB/STM32G411xC/STM32G431xx/STM32G441x
+  79:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @retval HAL status
+  80:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @note   Updated offset trimming values (PMOS & NMOS), user trimming is enabled
+  81:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   * @note   Calibration runs about 25 ms.
+  82:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   */
+  83:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+  84:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+  85:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** HAL_StatusTypeDef HAL_OPAMPEx_SelfCalibrateAll(OPAMP_HandleTypeDef *hopamp1, OPAMP_HandleTypeDef *h
+  86:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****                                                OPAMP_HandleTypeDef *hopamp3, OPAMP_HandleTypeDef *h
+ARM GAS  /tmp/cc5AZydg.s 			page 3
+
+
+  87:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****                                                OPAMP_HandleTypeDef *hopamp5, OPAMP_HandleTypeDef *h
+  88:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx)
+  89:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** HAL_StatusTypeDef HAL_OPAMPEx_SelfCalibrateAll(OPAMP_HandleTypeDef *hopamp1, OPAMP_HandleTypeDef *h
+  90:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****                                                OPAMP_HandleTypeDef *hopamp3)
+  91:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+  92:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** HAL_StatusTypeDef HAL_OPAMPEx_SelfCalibrateAll(OPAMP_HandleTypeDef *hopamp1, OPAMP_HandleTypeDef *h
+  93:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****                                                OPAMP_HandleTypeDef *hopamp3, OPAMP_HandleTypeDef *h
+  94:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G411xB) || defined(STM32G411xC)
+  95:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** HAL_StatusTypeDef HAL_OPAMPEx_SelfCalibrateAll(OPAMP_HandleTypeDef *hopamp1)
+  96:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+  97:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** {
+  30              		.loc 1 97 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 8
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  98:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen1;
+  34              		.loc 1 98 3 view .LVU1
+  99:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep1;
+  35              		.loc 1 99 3 view .LVU2
+ 100:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 101:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 102:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 103:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen2;
+  36              		.loc 1 103 3 view .LVU3
+ 104:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep2;
+  37              		.loc 1 104 3 view .LVU4
+ 105:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen3;
+  38              		.loc 1 105 3 view .LVU5
+ 106:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep3;
+  39              		.loc 1 106 3 view .LVU6
+ 107:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 108:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 109:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 110:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen4;
+ 111:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep4;
+ 112:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen5;
+ 113:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep5;
+ 114:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen6;
+ 115:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep6;
+ 116:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 117:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen6;
+ 118:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluep6;
+ 119:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 120:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 121:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t delta;
+  40              		.loc 1 121 3 view .LVU7
+ 122:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 123:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   if ((hopamp1 == NULL)
+  41              		.loc 1 123 3 view .LVU8
+  42              		.loc 1 123 6 is_stmt 0 view .LVU9
+  43 0000 0028     		cmp	r0, #0
+  44 0002 00F0E881 		beq	.L25
+  97:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   uint32_t trimmingvaluen1;
+  45              		.loc 1 97 1 view .LVU10
+  46 0006 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+  47              	.LCFI0:
+  48              		.cfi_def_cfa_offset 36
+ARM GAS  /tmp/cc5AZydg.s 			page 4
+
+
+  49              		.cfi_offset 4, -36
+  50              		.cfi_offset 5, -32
+  51              		.cfi_offset 6, -28
+  52              		.cfi_offset 7, -24
+  53              		.cfi_offset 8, -20
+  54              		.cfi_offset 9, -16
+  55              		.cfi_offset 10, -12
+  56              		.cfi_offset 11, -8
+  57              		.cfi_offset 14, -4
+  58 000a 83B0     		sub	sp, sp, #12
+  59              	.LCFI1:
+  60              		.cfi_def_cfa_offset 48
+  61 000c 0C46     		mov	r4, r1
+  62 000e 1546     		mov	r5, r2
+  63 0010 0646     		mov	r6, r0
+ 124:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 125:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 126:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 127:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       || (hopamp2 == NULL) || (hopamp3 == NULL)
+  64              		.loc 1 127 7 view .LVU11
+  65 0012 0029     		cmp	r1, #0
+  66 0014 00F0E181 		beq	.L26
+  67              		.loc 1 127 28 discriminator 1 view .LVU12
+  68 0018 002A     		cmp	r2, #0
+  69 001a 00F0E081 		beq	.L27
+ 128:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 129:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 130:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 131:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       || (hopamp4 == NULL) || (hopamp5 == NULL) || (hopamp6 == NULL)
+ 132:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 133:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       || (hopamp6 == NULL)
+ 134:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 135:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****      )
+ 136:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 138:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 139:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp1->State != HAL_OPAMP_STATE_READY)
+  70              		.loc 1 139 8 is_stmt 1 view .LVU13
+  71              		.loc 1 139 19 is_stmt 0 view .LVU14
+  72 001e 90F83A30 		ldrb	r3, [r0, #58]	@ zero_extendqisi2
+  73 0022 D8B2     		uxtb	r0, r3
+  74              	.LVL1:
+  75              		.loc 1 139 11 view .LVU15
+  76 0024 012B     		cmp	r3, #1
+  77 0026 40F0DC81 		bne	.L28
+ 140:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 141:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 142:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 143:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 144:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 145:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 146:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp2->State != HAL_OPAMP_STATE_READY)
+  78              		.loc 1 146 8 is_stmt 1 view .LVU16
+  79              		.loc 1 146 19 is_stmt 0 view .LVU17
+  80 002a 91F83A30 		ldrb	r3, [r1, #58]	@ zero_extendqisi2
+  81 002e DAB2     		uxtb	r2, r3
+  82              	.LVL2:
+ARM GAS  /tmp/cc5AZydg.s 			page 5
+
+
+  83              		.loc 1 146 11 view .LVU18
+  84 0030 012B     		cmp	r3, #1
+  85 0032 40F0D781 		bne	.L2
+ 147:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 148:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 149:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 150:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp3->State != HAL_OPAMP_STATE_READY)
+  86              		.loc 1 150 8 is_stmt 1 view .LVU19
+  87              		.loc 1 150 19 is_stmt 0 view .LVU20
+  88 0036 95F83A30 		ldrb	r3, [r5, #58]	@ zero_extendqisi2
+  89              		.loc 1 150 11 view .LVU21
+  90 003a 012B     		cmp	r3, #1
+  91 003c 40F0D581 		bne	.L29
+ 151:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 152:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 153:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 154:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 155:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 156:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 157:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp4->State != HAL_OPAMP_STATE_READY)
+ 158:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 159:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 160:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 161:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp5->State != HAL_OPAMP_STATE_READY)
+ 162:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 163:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 164:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 165:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp6->State != HAL_OPAMP_STATE_READY)
+ 166:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 167:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 168:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 169:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 170:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else if (hopamp6->State != HAL_OPAMP_STATE_READY)
+ 171:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 172:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     return HAL_ERROR;
+ 173:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 174:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 175:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   else
+ 176:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   {
+ 177:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 178:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Check the parameter */
+ 179:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp1->Instance));
+  92              		.loc 1 179 5 is_stmt 1 view .LVU22
+ 180:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 181:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 182:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 183:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp2->Instance));
+  93              		.loc 1 183 5 view .LVU23
+ 184:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp3->Instance));
+  94              		.loc 1 184 5 view .LVU24
+ 185:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 186:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 187:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 188:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp4->Instance));
+ 189:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp5->Instance));
+ 190:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp6->Instance));
+ 191:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ARM GAS  /tmp/cc5AZydg.s 			page 6
+
+
+ 192:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     assert_param(IS_OPAMP_ALL_INSTANCE(hopamp6->Instance));
+ 193:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 194:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 195:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Set Calibration mode */
+ 196:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Non-inverting input connected to calibration reference voltage. */
+ 197:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp1->Instance->CSR, OPAMP_CSR_FORCEVP);
+  95              		.loc 1 197 5 view .LVU25
+  96 0040 3268     		ldr	r2, [r6]
+  97 0042 1368     		ldr	r3, [r2]
+  98 0044 43F00203 		orr	r3, r3, #2
+  99 0048 1360     		str	r3, [r2]
+ 198:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 199:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 200:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 201:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp2->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 100              		.loc 1 201 5 view .LVU26
+ 101 004a 0A68     		ldr	r2, [r1]
+ 102 004c 1368     		ldr	r3, [r2]
+ 103 004e 43F00203 		orr	r3, r3, #2
+ 104 0052 1360     		str	r3, [r2]
+ 202:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp3->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 105              		.loc 1 202 5 view .LVU27
+ 106 0054 2A68     		ldr	r2, [r5]
+ 107 0056 1368     		ldr	r3, [r2]
+ 108 0058 43F00203 		orr	r3, r3, #2
+ 109 005c 1360     		str	r3, [r2]
+ 203:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 204:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 205:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 206:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp4->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 207:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp5->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 208:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 209:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 210:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 211:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 212:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 213:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /*  user trimming values are used for offset calibration */
+ 214:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp1->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 110              		.loc 1 214 5 view .LVU28
+ 111 005e 3268     		ldr	r2, [r6]
+ 112 0060 1368     		ldr	r3, [r2]
+ 113 0062 43F01003 		orr	r3, r3, #16
+ 114 0066 1360     		str	r3, [r2]
+ 215:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 216:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 217:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 218:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp2->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 115              		.loc 1 218 5 view .LVU29
+ 116 0068 0A68     		ldr	r2, [r1]
+ 117 006a 1368     		ldr	r3, [r2]
+ 118 006c 43F01003 		orr	r3, r3, #16
+ 119 0070 1360     		str	r3, [r2]
+ 219:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp3->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 120              		.loc 1 219 5 view .LVU30
+ 121 0072 2A68     		ldr	r2, [r5]
+ 122 0074 1368     		ldr	r3, [r2]
+ 123 0076 43F01003 		orr	r3, r3, #16
+ARM GAS  /tmp/cc5AZydg.s 			page 7
+
+
+ 124 007a 1360     		str	r3, [r2]
+ 220:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 221:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 222:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 223:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp4->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 224:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp5->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 225:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 226:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 227:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_USERTRIM);
+ 228:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 229:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 230:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Enable calibration */
+ 231:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp1->Instance->CSR, OPAMP_CSR_CALON);
+ 125              		.loc 1 231 5 view .LVU31
+ 126 007c 3268     		ldr	r2, [r6]
+ 127 007e 1368     		ldr	r3, [r2]
+ 128 0080 43F40063 		orr	r3, r3, #2048
+ 129 0084 1360     		str	r3, [r2]
+ 232:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 233:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 234:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 235:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp2->Instance->CSR, OPAMP_CSR_CALON);
+ 130              		.loc 1 235 5 view .LVU32
+ 131 0086 0A68     		ldr	r2, [r1]
+ 132 0088 1368     		ldr	r3, [r2]
+ 133 008a 43F40063 		orr	r3, r3, #2048
+ 134 008e 1360     		str	r3, [r2]
+ 236:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp3->Instance->CSR, OPAMP_CSR_CALON);
+ 135              		.loc 1 236 5 view .LVU33
+ 136 0090 2A68     		ldr	r2, [r5]
+ 137 0092 1368     		ldr	r3, [r2]
+ 138 0094 43F40063 		orr	r3, r3, #2048
+ 139 0098 1360     		str	r3, [r2]
+ 237:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 238:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 239:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 240:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp4->Instance->CSR, OPAMP_CSR_CALON);
+ 241:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp5->Instance->CSR, OPAMP_CSR_CALON);
+ 242:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_CALON);
+ 243:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 244:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_CALON);
+ 245:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 246:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 247:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* 1st calibration - N */
+ 248:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Select 90% VREF */
+ 249:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 140              		.loc 1 249 5 view .LVU34
+ 141 009a 3268     		ldr	r2, [r6]
+ 142 009c 1368     		ldr	r3, [r2]
+ 143 009e 43F44053 		orr	r3, r3, #12288
+ 144 00a2 1360     		str	r3, [r2]
+ 250:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 251:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 252:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 253:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 145              		.loc 1 253 5 view .LVU35
+ 146 00a4 0A68     		ldr	r2, [r1]
+ARM GAS  /tmp/cc5AZydg.s 			page 8
+
+
+ 147 00a6 1368     		ldr	r3, [r2]
+ 148 00a8 43F44053 		orr	r3, r3, #12288
+ 149 00ac 1360     		str	r3, [r2]
+ 254:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 150              		.loc 1 254 5 view .LVU36
+ 151 00ae 2A68     		ldr	r2, [r5]
+ 152 00b0 1368     		ldr	r3, [r2]
+ 153 00b2 43F44053 		orr	r3, r3, #12288
+ 154 00b6 1360     		str	r3, [r2]
+ 255:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 256:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 257:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 258:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 259:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 260:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 261:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 262:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_90VDDA);
+ 263:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 264:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 265:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Enable the opamps */
+ 266:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp1->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 155              		.loc 1 266 5 view .LVU37
+ 156 00b8 3268     		ldr	r2, [r6]
+ 157 00ba 1368     		ldr	r3, [r2]
+ 158 00bc 43F00103 		orr	r3, r3, #1
+ 159 00c0 1360     		str	r3, [r2]
+ 267:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 268:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 269:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 270:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp2->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 160              		.loc 1 270 5 view .LVU38
+ 161 00c2 0A68     		ldr	r2, [r1]
+ 162 00c4 1368     		ldr	r3, [r2]
+ 163 00c6 43F00103 		orr	r3, r3, #1
+ 164 00ca 1360     		str	r3, [r2]
+ 271:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp3->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 165              		.loc 1 271 5 view .LVU39
+ 166 00cc 2A68     		ldr	r2, [r5]
+ 167 00ce 1368     		ldr	r3, [r2]
+ 168 00d0 43F00103 		orr	r3, r3, #1
+ 169 00d4 1360     		str	r3, [r2]
+ 272:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 273:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 274:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 275:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp4->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 276:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp5->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 277:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 278:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 279:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     SET_BIT(hopamp6->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 280:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 281:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 282:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Init trimming counter */
+ 283:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Medium value */
+ 284:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen1 = 16UL;
+ 170              		.loc 1 284 5 view .LVU40
+ 171              	.LVL3:
+ 285:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ARM GAS  /tmp/cc5AZydg.s 			page 9
+
+
+ 286:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 287:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 288:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen2 = 16UL;
+ 172              		.loc 1 288 5 view .LVU41
+ 289:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen3 = 16UL;
+ 173              		.loc 1 289 5 view .LVU42
+ 290:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 291:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 292:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 293:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen4 = 16UL;
+ 294:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen5 = 16UL;
+ 295:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen6 = 16UL;
+ 296:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 297:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen6 = 16UL;
+ 298:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 299:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     delta = 8UL;
+ 174              		.loc 1 299 5 view .LVU43
+ 300:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 301:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     while (delta != 0UL)
+ 175              		.loc 1 301 5 view .LVU44
+ 299:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 176              		.loc 1 299 11 is_stmt 0 view .LVU45
+ 177 00d6 0827     		movs	r7, #8
+ 289:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 178              		.loc 1 289 21 view .LVU46
+ 179 00d8 4FF01009 		mov	r9, #16
+ 288:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluen3 = 16UL;
+ 180              		.loc 1 288 21 view .LVU47
+ 181 00dc CA46     		mov	r10, r9
+ 284:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 182              		.loc 1 284 21 view .LVU48
+ 183 00de CB46     		mov	fp, r9
+ 184              		.loc 1 301 11 view .LVU49
+ 185 00e0 08E0     		b	.L3
+ 186              	.LVL4:
+ 187              	.L4:
+ 302:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 303:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set candidate trimming */
+ 304:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen1 << OPAMP_INPUT_INVE
+ 305:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 306:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 307:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 308:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen2 << OPAMP_INPUT_INVE
+ 309:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen3 << OPAMP_INPUT_INVE
+ 310:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 311:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 312:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 313:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen4 << OPAMP_INPUT_INVE
+ 314:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen5 << OPAMP_INPUT_INVE
+ 315:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVE
+ 316:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 317:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVE
+ 318:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 319:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 320:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OFFTRIMmax delay 2 ms as per datasheet (electrical characteristics */
+ 321:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Offset trim time: during calibration, minimum time needed between */
+ 322:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* two steps to have 1 mV accuracy */
+ARM GAS  /tmp/cc5AZydg.s 			page 10
+
+
+ 323:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       HAL_Delay(2);
+ 324:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 325:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp1->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 326:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 327:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 328:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen1 += delta;
+ 329:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 330:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 331:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 332:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 333:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen1 -= delta;
+ 188              		.loc 1 333 9 is_stmt 1 view .LVU50
+ 189              		.loc 1 333 25 is_stmt 0 view .LVU51
+ 190 00e2 ABEB070B 		sub	fp, fp, r7
+ 191              	.LVL5:
+ 192              		.loc 1 333 25 view .LVU52
+ 193 00e6 24E0     		b	.L5
+ 194              	.LVL6:
+ 195              	.L6:
+ 334:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 335:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 336:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 337:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 338:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp2->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 339:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 340:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 341:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen2 += delta;
+ 342:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 343:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 344:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 345:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 346:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen2 -= delta;
+ 196              		.loc 1 346 9 is_stmt 1 view .LVU53
+ 197              		.loc 1 346 25 is_stmt 0 view .LVU54
+ 198 00e8 AAEB070A 		sub	r10, r10, r7
+ 199              	.LVL7:
+ 200              		.loc 1 346 25 view .LVU55
+ 201 00ec 27E0     		b	.L7
+ 202              	.LVL8:
+ 203              	.L8:
+ 347:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 348:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 349:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp3->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 350:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 351:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 352:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen3 += delta;
+ 353:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 354:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 355:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 356:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 357:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen3 -= delta;
+ 204              		.loc 1 357 9 is_stmt 1 view .LVU56
+ 205              		.loc 1 357 25 is_stmt 0 view .LVU57
+ 206 00ee A9EB0709 		sub	r9, r9, r7
+ 207              	.LVL9:
+ 208              	.L9:
+ 358:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ARM GAS  /tmp/cc5AZydg.s 			page 11
+
+
+ 359:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 360:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 361:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 362:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 363:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp4->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 364:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 365:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 366:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen4 += delta;
+ 367:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 368:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 369:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 370:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 371:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen4 -= delta;
+ 372:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 373:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 374:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp5->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 375:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 376:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 377:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen5 += delta;
+ 378:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 379:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 380:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 381:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 382:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen5 -= delta;
+ 383:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 384:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 385:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 386:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 387:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 388:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen6 += delta;
+ 389:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 390:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 391:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 392:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 393:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen6 -= delta;
+ 394:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 395:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 396:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 397:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 398:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 399:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 400:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen6 += delta;
+ 401:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 402:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 403:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 404:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is LOW try lower trimming */
+ 405:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluen6 -= delta;
+ 406:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 407:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 408:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 409:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       delta >>= 1;
+ 209              		.loc 1 409 7 is_stmt 1 view .LVU58
+ 210              		.loc 1 409 13 is_stmt 0 view .LVU59
+ 211 00f2 7F08     		lsrs	r7, r7, #1
+ 212              	.LVL10:
+ 213              	.L3:
+ 301:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ARM GAS  /tmp/cc5AZydg.s 			page 12
+
+
+ 214              		.loc 1 301 18 is_stmt 1 view .LVU60
+ 215 00f4 57B3     		cbz	r7, .L34
+ 304:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 216              		.loc 1 304 7 view .LVU61
+ 217 00f6 3268     		ldr	r2, [r6]
+ 218 00f8 1368     		ldr	r3, [r2]
+ 219 00fa 23F0F853 		bic	r3, r3, #520093696
+ 220 00fe 43EA0B63 		orr	r3, r3, fp, lsl #24
+ 221 0102 1360     		str	r3, [r2]
+ 308:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen3 << OPAMP_INPUT_INVE
+ 222              		.loc 1 308 7 view .LVU62
+ 223 0104 2268     		ldr	r2, [r4]
+ 224 0106 1368     		ldr	r3, [r2]
+ 225 0108 23F0F853 		bic	r3, r3, #520093696
+ 226 010c 43EA0A63 		orr	r3, r3, r10, lsl #24
+ 227 0110 1360     		str	r3, [r2]
+ 309:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 228              		.loc 1 309 7 view .LVU63
+ 229 0112 2A68     		ldr	r2, [r5]
+ 230 0114 1368     		ldr	r3, [r2]
+ 231 0116 23F0F853 		bic	r3, r3, #520093696
+ 232 011a 43EA0963 		orr	r3, r3, r9, lsl #24
+ 233 011e 1360     		str	r3, [r2]
+ 323:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 234              		.loc 1 323 7 view .LVU64
+ 235 0120 0220     		movs	r0, #2
+ 236 0122 FFF7FEFF 		bl	HAL_Delay
+ 237              	.LVL11:
+ 325:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 238              		.loc 1 325 7 view .LVU65
+ 325:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 239              		.loc 1 325 19 is_stmt 0 view .LVU66
+ 240 0126 3368     		ldr	r3, [r6]
+ 325:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 241              		.loc 1 325 29 view .LVU67
+ 242 0128 1B68     		ldr	r3, [r3]
+ 325:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 243              		.loc 1 325 10 view .LVU68
+ 244 012a 13F0804F 		tst	r3, #1073741824
+ 245 012e D8D0     		beq	.L4
+ 328:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 246              		.loc 1 328 9 is_stmt 1 view .LVU69
+ 328:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 247              		.loc 1 328 25 is_stmt 0 view .LVU70
+ 248 0130 BB44     		add	fp, fp, r7
+ 249              	.LVL12:
+ 250              	.L5:
+ 338:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 251              		.loc 1 338 7 is_stmt 1 view .LVU71
+ 338:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 252              		.loc 1 338 19 is_stmt 0 view .LVU72
+ 253 0132 2368     		ldr	r3, [r4]
+ 338:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 254              		.loc 1 338 29 view .LVU73
+ 255 0134 1B68     		ldr	r3, [r3]
+ 338:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 256              		.loc 1 338 10 view .LVU74
+ARM GAS  /tmp/cc5AZydg.s 			page 13
+
+
+ 257 0136 13F0804F 		tst	r3, #1073741824
+ 258 013a D5D0     		beq	.L6
+ 341:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 259              		.loc 1 341 9 is_stmt 1 view .LVU75
+ 341:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 260              		.loc 1 341 25 is_stmt 0 view .LVU76
+ 261 013c BA44     		add	r10, r10, r7
+ 262              	.LVL13:
+ 263              	.L7:
+ 349:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 264              		.loc 1 349 7 is_stmt 1 view .LVU77
+ 349:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 265              		.loc 1 349 19 is_stmt 0 view .LVU78
+ 266 013e 2B68     		ldr	r3, [r5]
+ 349:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 267              		.loc 1 349 29 view .LVU79
+ 268 0140 1B68     		ldr	r3, [r3]
+ 349:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 269              		.loc 1 349 10 view .LVU80
+ 270 0142 13F0804F 		tst	r3, #1073741824
+ 271 0146 D2D0     		beq	.L8
+ 352:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 272              		.loc 1 352 9 is_stmt 1 view .LVU81
+ 352:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 273              		.loc 1 352 25 is_stmt 0 view .LVU82
+ 274 0148 B944     		add	r9, r9, r7
+ 275              	.LVL14:
+ 352:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 276              		.loc 1 352 25 view .LVU83
+ 277 014a D2E7     		b	.L9
+ 278              	.L34:
+ 410:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 411:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 412:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Still need to check if righ calibration is current value or un step below */
+ 413:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Indeed the first value that causes the OUTCAL bit to change from 1 to 0 */
+ 414:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen1 << OPAMP_INPUT_INVERT
+ 279              		.loc 1 414 5 is_stmt 1 view .LVU84
+ 280 014c 3268     		ldr	r2, [r6]
+ 281 014e 1368     		ldr	r3, [r2]
+ 282 0150 23F0F853 		bic	r3, r3, #520093696
+ 283 0154 43EA0B63 		orr	r3, r3, fp, lsl #24
+ 284 0158 1360     		str	r3, [r2]
+ 415:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 416:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 417:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 418:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen2 << OPAMP_INPUT_INVERT
+ 285              		.loc 1 418 5 view .LVU85
+ 286 015a 2268     		ldr	r2, [r4]
+ 287 015c 1368     		ldr	r3, [r2]
+ 288 015e 23F0F853 		bic	r3, r3, #520093696
+ 289 0162 43EA0A63 		orr	r3, r3, r10, lsl #24
+ 290 0166 1360     		str	r3, [r2]
+ 419:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen3 << OPAMP_INPUT_INVERT
+ 291              		.loc 1 419 5 view .LVU86
+ 292 0168 2A68     		ldr	r2, [r5]
+ 293 016a 1368     		ldr	r3, [r2]
+ 294 016c 23F0F853 		bic	r3, r3, #520093696
+ARM GAS  /tmp/cc5AZydg.s 			page 14
+
+
+ 295 0170 43EA0963 		orr	r3, r3, r9, lsl #24
+ 296 0174 1360     		str	r3, [r2]
+ 420:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 421:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 422:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 423:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen4 << OPAMP_INPUT_INVERT
+ 424:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen5 << OPAMP_INPUT_INVERT
+ 425:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVERT
+ 426:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 427:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVERT
+ 428:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 429:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 430:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* OFFTRIMmax delay 2 ms as per datasheet (electrical characteristics */
+ 431:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Offset trim time: during calibration, minimum time needed between */
+ 432:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* two steps to have 1 mV accuracy */
+ 433:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     HAL_Delay(2);
+ 297              		.loc 1 433 5 view .LVU87
+ 298 0176 0220     		movs	r0, #2
+ 299 0178 FFF7FEFF 		bl	HAL_Delay
+ 300              	.LVL15:
+ 434:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 435:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp1->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 301              		.loc 1 435 5 view .LVU88
+ 302              		.loc 1 435 17 is_stmt 0 view .LVU89
+ 303 017c 3368     		ldr	r3, [r6]
+ 304              		.loc 1 435 27 view .LVU90
+ 305 017e 1A68     		ldr	r2, [r3]
+ 306              		.loc 1 435 8 view .LVU91
+ 307 0180 12F0804F 		tst	r2, #1073741824
+ 308 0184 07D0     		beq	.L11
+ 436:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 437:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 438:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen1++;
+ 309              		.loc 1 438 7 is_stmt 1 view .LVU92
+ 310              		.loc 1 438 22 is_stmt 0 view .LVU93
+ 311 0186 0BF1010B 		add	fp, fp, #1
+ 312              	.LVL16:
+ 439:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 440:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen1 << OPAMP_INPUT_INVE
+ 313              		.loc 1 440 7 is_stmt 1 view .LVU94
+ 314 018a 1A68     		ldr	r2, [r3]
+ 315 018c 22F0F852 		bic	r2, r2, #520093696
+ 316 0190 42EA0B62 		orr	r2, r2, fp, lsl #24
+ 317 0194 1A60     		str	r2, [r3]
+ 318              	.L11:
+ 441:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 442:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 443:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 444:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 445:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp2->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 319              		.loc 1 445 5 view .LVU95
+ 320              		.loc 1 445 17 is_stmt 0 view .LVU96
+ 321 0196 2368     		ldr	r3, [r4]
+ 322              		.loc 1 445 27 view .LVU97
+ 323 0198 1A68     		ldr	r2, [r3]
+ 324              		.loc 1 445 8 view .LVU98
+ 325 019a 12F0804F 		tst	r2, #1073741824
+ARM GAS  /tmp/cc5AZydg.s 			page 15
+
+
+ 326 019e 07D0     		beq	.L12
+ 446:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 447:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 448:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen2++;
+ 327              		.loc 1 448 7 is_stmt 1 view .LVU99
+ 328              		.loc 1 448 22 is_stmt 0 view .LVU100
+ 329 01a0 0AF1010A 		add	r10, r10, #1
+ 330              	.LVL17:
+ 449:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 450:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen2 << OPAMP_INPUT_INVE
+ 331              		.loc 1 450 7 is_stmt 1 view .LVU101
+ 332 01a4 1A68     		ldr	r2, [r3]
+ 333 01a6 22F0F852 		bic	r2, r2, #520093696
+ 334 01aa 42EA0A62 		orr	r2, r2, r10, lsl #24
+ 335 01ae 1A60     		str	r2, [r3]
+ 336              	.L12:
+ 451:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 452:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 453:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp3->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 337              		.loc 1 453 5 view .LVU102
+ 338              		.loc 1 453 17 is_stmt 0 view .LVU103
+ 339 01b0 2B68     		ldr	r3, [r5]
+ 340              		.loc 1 453 27 view .LVU104
+ 341 01b2 1A68     		ldr	r2, [r3]
+ 342              		.loc 1 453 8 view .LVU105
+ 343 01b4 12F0804F 		tst	r2, #1073741824
+ 344 01b8 07D0     		beq	.L13
+ 454:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 455:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 456:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen3++;
+ 345              		.loc 1 456 7 is_stmt 1 view .LVU106
+ 346              		.loc 1 456 22 is_stmt 0 view .LVU107
+ 347 01ba 09F10109 		add	r9, r9, #1
+ 348              	.LVL18:
+ 457:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 458:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen3 << OPAMP_INPUT_INVE
+ 349              		.loc 1 458 7 is_stmt 1 view .LVU108
+ 350 01be 1A68     		ldr	r2, [r3]
+ 351 01c0 22F0F852 		bic	r2, r2, #520093696
+ 352 01c4 42EA0962 		orr	r2, r2, r9, lsl #24
+ 353 01c8 1A60     		str	r2, [r3]
+ 354              	.L13:
+ 459:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 460:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 461:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 462:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 463:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 464:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp4->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 465:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 466:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 467:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen4++;
+ 468:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 469:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen4 << OPAMP_INPUT_INVE
+ 470:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 471:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 472:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp5->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 473:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ARM GAS  /tmp/cc5AZydg.s 			page 16
+
+
+ 474:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 475:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen5++;
+ 476:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 477:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen5 << OPAMP_INPUT_INVE
+ 478:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 479:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 480:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 481:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 482:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 483:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen6++;
+ 484:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 485:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVE
+ 486:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 487:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 488:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 489:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 490:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 491:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OPAMP_CSR_OUTCAL is actually one value more */
+ 492:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluen6++;
+ 493:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 494:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVE
+ 495:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 496:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 497:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 498:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* 2nd calibration - P */
+ 499:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Select 10% VREF */
+ 500:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 355              		.loc 1 500 5 view .LVU109
+ 356 01ca 3268     		ldr	r2, [r6]
+ 357 01cc 1368     		ldr	r3, [r2]
+ 358 01ce 23F44053 		bic	r3, r3, #12288
+ 359 01d2 43F48053 		orr	r3, r3, #4096
+ 360 01d6 1360     		str	r3, [r2]
+ 501:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 502:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 503:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 504:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 361              		.loc 1 504 5 view .LVU110
+ 362 01d8 2268     		ldr	r2, [r4]
+ 363 01da 1368     		ldr	r3, [r2]
+ 364 01dc 23F44053 		bic	r3, r3, #12288
+ 365 01e0 43F48053 		orr	r3, r3, #4096
+ 366 01e4 1360     		str	r3, [r2]
+ 505:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 367              		.loc 1 505 5 view .LVU111
+ 368 01e6 2A68     		ldr	r2, [r5]
+ 369 01e8 1368     		ldr	r3, [r2]
+ 370 01ea 23F44053 		bic	r3, r3, #12288
+ 371 01ee 43F48053 		orr	r3, r3, #4096
+ 372 01f2 1360     		str	r3, [r2]
+ 506:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 507:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 508:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 509:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 510:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 511:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 512:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ARM GAS  /tmp/cc5AZydg.s 			page 17
+
+
+ 513:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_CALSEL, OPAMP_VREF_10VDDA);
+ 514:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 515:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 516:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Init trimming counter */
+ 517:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Medium value */
+ 518:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep1 = 16UL;
+ 373              		.loc 1 518 5 view .LVU112
+ 374              	.LVL19:
+ 519:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 520:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 521:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 522:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep2 = 16UL;
+ 375              		.loc 1 522 5 view .LVU113
+ 523:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep3 = 16UL;
+ 376              		.loc 1 523 5 view .LVU114
+ 524:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 525:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 526:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 527:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep4 = 16UL;
+ 528:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep5 = 16UL;
+ 529:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep6 = 16UL;
+ 530:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 531:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep6 = 16UL;
+ 532:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 533:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 534:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     delta = 8UL;
+ 377              		.loc 1 534 5 view .LVU115
+ 535:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 536:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     while (delta != 0UL)
+ 378              		.loc 1 536 5 view .LVU116
+ 534:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 379              		.loc 1 534 11 is_stmt 0 view .LVU117
+ 380 01f4 0827     		movs	r7, #8
+ 523:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 381              		.loc 1 523 21 view .LVU118
+ 382 01f6 4FF01008 		mov	r8, #16
+ 522:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     trimmingvaluep3 = 16UL;
+ 383              		.loc 1 522 21 view .LVU119
+ 384 01fa CDF80080 		str	r8, [sp]
+ 518:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 385              		.loc 1 518 21 view .LVU120
+ 386 01fe CDF80480 		str	r8, [sp, #4]
+ 387              		.loc 1 536 11 view .LVU121
+ 388 0202 0AE0     		b	.L14
+ 389              	.LVL20:
+ 390              	.L15:
+ 537:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 538:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set candidate trimming */
+ 539:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep1 << OPAMP_INPUT_NONI
+ 540:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 541:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 542:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 543:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep2 << OPAMP_INPUT_NONI
+ 544:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep3 << OPAMP_INPUT_NONI
+ 545:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 546:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 547:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ARM GAS  /tmp/cc5AZydg.s 			page 18
+
+
+ 548:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep4 << OPAMP_INPUT_NONI
+ 549:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep5 << OPAMP_INPUT_NONI
+ 550:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONI
+ 551:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 552:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONI
+ 553:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 554:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 555:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* OFFTRIMmax delay 2 ms as per datasheet (electrical characteristics */
+ 556:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Offset trim time: during calibration, minimum time needed between */
+ 557:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* two steps to have 1 mV accuracy */
+ 558:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       HAL_Delay(2);
+ 559:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 560:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp1->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 561:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 562:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 563:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep1 += delta;
+ 564:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 565:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 566:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 567:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep1 -= delta;
+ 391              		.loc 1 567 9 is_stmt 1 view .LVU122
+ 392              		.loc 1 567 25 is_stmt 0 view .LVU123
+ 393 0204 019B     		ldr	r3, [sp, #4]
+ 394 0206 DB1B     		subs	r3, r3, r7
+ 395 0208 0193     		str	r3, [sp, #4]
+ 396              	.LVL21:
+ 397              		.loc 1 567 25 view .LVU124
+ 398 020a 2AE0     		b	.L16
+ 399              	.LVL22:
+ 400              	.L17:
+ 568:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 569:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 570:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 571:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 572:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 573:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp2->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 574:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 575:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 576:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep2 += delta;
+ 577:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 578:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 579:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 580:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep2 -= delta;
+ 401              		.loc 1 580 9 is_stmt 1 view .LVU125
+ 402              		.loc 1 580 25 is_stmt 0 view .LVU126
+ 403 020c 009B     		ldr	r3, [sp]
+ 404 020e DB1B     		subs	r3, r3, r7
+ 405 0210 0093     		str	r3, [sp]
+ 406              	.LVL23:
+ 407              		.loc 1 580 25 view .LVU127
+ 408 0212 2EE0     		b	.L18
+ 409              	.LVL24:
+ 410              	.L19:
+ 581:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 582:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 583:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp3->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 584:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ARM GAS  /tmp/cc5AZydg.s 			page 19
+
+
+ 585:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 586:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep3 += delta;
+ 587:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 588:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 589:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 590:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep3 -= delta;
+ 411              		.loc 1 590 9 is_stmt 1 view .LVU128
+ 412              		.loc 1 590 25 is_stmt 0 view .LVU129
+ 413 0214 A8EB0708 		sub	r8, r8, r7
+ 414              	.LVL25:
+ 415              	.L20:
+ 591:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 592:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 593:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 594:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 595:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 596:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp4->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 597:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 598:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 599:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep4 += delta;
+ 600:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 601:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 602:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 603:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep4 -= delta;
+ 604:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 605:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 606:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp5->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 607:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 608:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 609:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep5 += delta;
+ 610:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 611:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 612:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 613:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep5 -= delta;
+ 614:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 615:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 616:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 617:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 618:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 619:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep6 += delta;
+ 620:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 621:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 622:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 623:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep6 -= delta;
+ 624:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 625:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 626:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 627:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 628:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 629:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         /* OPAMP_CSR_OUTCAL is HIGH try higher trimming */
+ 630:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep6 += delta;
+ 631:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 632:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       else
+ 633:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 634:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****         trimmingvaluep6 -= delta;
+ 635:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 636:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ARM GAS  /tmp/cc5AZydg.s 			page 20
+
+
+ 637:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 638:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       delta >>= 1;
+ 416              		.loc 1 638 7 is_stmt 1 view .LVU130
+ 417              		.loc 1 638 13 is_stmt 0 view .LVU131
+ 418 0218 7F08     		lsrs	r7, r7, #1
+ 419              	.LVL26:
+ 420              	.L14:
+ 536:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 421              		.loc 1 536 18 is_stmt 1 view .LVU132
+ 422 021a 002F     		cmp	r7, #0
+ 423 021c 30D0     		beq	.L35
+ 539:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 424              		.loc 1 539 7 view .LVU133
+ 425 021e 3268     		ldr	r2, [r6]
+ 426 0220 1368     		ldr	r3, [r2]
+ 427 0222 23F47803 		bic	r3, r3, #16252928
+ 428 0226 0199     		ldr	r1, [sp, #4]
+ 429 0228 43EAC143 		orr	r3, r3, r1, lsl #19
+ 430 022c 1360     		str	r3, [r2]
+ 543:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep3 << OPAMP_INPUT_NONI
+ 431              		.loc 1 543 7 view .LVU134
+ 432 022e 2268     		ldr	r2, [r4]
+ 433 0230 1368     		ldr	r3, [r2]
+ 434 0232 23F47803 		bic	r3, r3, #16252928
+ 435 0236 0098     		ldr	r0, [sp]
+ 436 0238 43EAC043 		orr	r3, r3, r0, lsl #19
+ 437 023c 1360     		str	r3, [r2]
+ 544:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 438              		.loc 1 544 7 view .LVU135
+ 439 023e 2A68     		ldr	r2, [r5]
+ 440 0240 1368     		ldr	r3, [r2]
+ 441 0242 23F47803 		bic	r3, r3, #16252928
+ 442 0246 43EAC843 		orr	r3, r3, r8, lsl #19
+ 443 024a 1360     		str	r3, [r2]
+ 558:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 444              		.loc 1 558 7 view .LVU136
+ 445 024c 0220     		movs	r0, #2
+ 446 024e FFF7FEFF 		bl	HAL_Delay
+ 447              	.LVL27:
+ 560:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 448              		.loc 1 560 7 view .LVU137
+ 560:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 449              		.loc 1 560 19 is_stmt 0 view .LVU138
+ 450 0252 3368     		ldr	r3, [r6]
+ 560:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 451              		.loc 1 560 29 view .LVU139
+ 452 0254 1B68     		ldr	r3, [r3]
+ 560:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 453              		.loc 1 560 10 view .LVU140
+ 454 0256 13F0804F 		tst	r3, #1073741824
+ 455 025a D3D0     		beq	.L15
+ 563:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 456              		.loc 1 563 9 is_stmt 1 view .LVU141
+ 563:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 457              		.loc 1 563 25 is_stmt 0 view .LVU142
+ 458 025c 0199     		ldr	r1, [sp, #4]
+ 459 025e 3944     		add	r1, r1, r7
+ARM GAS  /tmp/cc5AZydg.s 			page 21
+
+
+ 460 0260 0191     		str	r1, [sp, #4]
+ 461              	.LVL28:
+ 462              	.L16:
+ 573:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 463              		.loc 1 573 7 is_stmt 1 view .LVU143
+ 573:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 464              		.loc 1 573 19 is_stmt 0 view .LVU144
+ 465 0262 2368     		ldr	r3, [r4]
+ 573:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 466              		.loc 1 573 29 view .LVU145
+ 467 0264 1B68     		ldr	r3, [r3]
+ 573:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 468              		.loc 1 573 10 view .LVU146
+ 469 0266 13F0804F 		tst	r3, #1073741824
+ 470 026a CFD0     		beq	.L17
+ 576:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 471              		.loc 1 576 9 is_stmt 1 view .LVU147
+ 576:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 472              		.loc 1 576 25 is_stmt 0 view .LVU148
+ 473 026c 009B     		ldr	r3, [sp]
+ 474 026e 3B44     		add	r3, r3, r7
+ 475 0270 0093     		str	r3, [sp]
+ 476              	.LVL29:
+ 477              	.L18:
+ 583:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 478              		.loc 1 583 7 is_stmt 1 view .LVU149
+ 583:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 479              		.loc 1 583 19 is_stmt 0 view .LVU150
+ 480 0272 2B68     		ldr	r3, [r5]
+ 583:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 481              		.loc 1 583 29 view .LVU151
+ 482 0274 1B68     		ldr	r3, [r3]
+ 583:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       {
+ 483              		.loc 1 583 10 view .LVU152
+ 484 0276 13F0804F 		tst	r3, #1073741824
+ 485 027a CBD0     		beq	.L19
+ 586:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 486              		.loc 1 586 9 is_stmt 1 view .LVU153
+ 586:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 487              		.loc 1 586 25 is_stmt 0 view .LVU154
+ 488 027c B844     		add	r8, r8, r7
+ 489              	.LVL30:
+ 586:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       }
+ 490              		.loc 1 586 25 view .LVU155
+ 491 027e CBE7     		b	.L20
+ 492              	.L35:
+ 639:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 640:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 641:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Still need to check if righ calibration is current value or un step below */
+ 642:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Indeed the first value that causes the OUTCAL bit to change from 1 to 0 */
+ 643:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Set candidate trimming */
+ 644:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep1 << OPAMP_INPUT_NONINV
+ 493              		.loc 1 644 5 is_stmt 1 view .LVU156
+ 494 0280 3268     		ldr	r2, [r6]
+ 495 0282 1368     		ldr	r3, [r2]
+ 496 0284 23F47803 		bic	r3, r3, #16252928
+ 497 0288 019F     		ldr	r7, [sp, #4]
+ARM GAS  /tmp/cc5AZydg.s 			page 22
+
+
+ 498              	.LVL31:
+ 499              		.loc 1 644 5 is_stmt 0 view .LVU157
+ 500 028a 43EAC743 		orr	r3, r3, r7, lsl #19
+ 501 028e 1360     		str	r3, [r2]
+ 645:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 646:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 647:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 648:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep2 << OPAMP_INPUT_NONINV
+ 502              		.loc 1 648 5 is_stmt 1 view .LVU158
+ 503 0290 2268     		ldr	r2, [r4]
+ 504 0292 1368     		ldr	r3, [r2]
+ 505 0294 23F47803 		bic	r3, r3, #16252928
+ 506 0298 0099     		ldr	r1, [sp]
+ 507 029a 43EAC143 		orr	r3, r3, r1, lsl #19
+ 508 029e 1360     		str	r3, [r2]
+ 649:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep3 << OPAMP_INPUT_NONINV
+ 509              		.loc 1 649 5 view .LVU159
+ 510 02a0 2A68     		ldr	r2, [r5]
+ 511 02a2 1368     		ldr	r3, [r2]
+ 512 02a4 23F47803 		bic	r3, r3, #16252928
+ 513 02a8 43EAC843 		orr	r3, r3, r8, lsl #19
+ 514 02ac 1360     		str	r3, [r2]
+ 650:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 651:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 652:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 653:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep4 << OPAMP_INPUT_NONINV
+ 654:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep5 << OPAMP_INPUT_NONINV
+ 655:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONINV
+ 656:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 657:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONINV
+ 658:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 659:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 660:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* OFFTRIMmax delay 2 ms as per datasheet (electrical characteristics */
+ 661:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Offset trim time: during calibration, minimum time needed between */
+ 662:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* two steps to have 1 mV accuracy */
+ 663:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     HAL_Delay(2);
+ 515              		.loc 1 663 5 view .LVU160
+ 516 02ae 0220     		movs	r0, #2
+ 517 02b0 FFF7FEFF 		bl	HAL_Delay
+ 518              	.LVL32:
+ 664:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 665:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp1->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 519              		.loc 1 665 5 view .LVU161
+ 520              		.loc 1 665 17 is_stmt 0 view .LVU162
+ 521 02b4 3368     		ldr	r3, [r6]
+ 522              		.loc 1 665 27 view .LVU163
+ 523 02b6 1A68     		ldr	r2, [r3]
+ 524              		.loc 1 665 8 view .LVU164
+ 525 02b8 12F0804F 		tst	r2, #1073741824
+ 526 02bc 07D0     		beq	.L22
+ 666:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 667:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 668:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep1++;
+ 527              		.loc 1 668 7 is_stmt 1 view .LVU165
+ 528              		.loc 1 668 22 is_stmt 0 view .LVU166
+ 529 02be 0137     		adds	r7, r7, #1
+ 530 02c0 0197     		str	r7, [sp, #4]
+ARM GAS  /tmp/cc5AZydg.s 			page 23
+
+
+ 531              	.LVL33:
+ 669:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 670:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep1 << OPAMP_INPUT_NONI
+ 532              		.loc 1 670 7 is_stmt 1 view .LVU167
+ 533 02c2 1A68     		ldr	r2, [r3]
+ 534 02c4 22F47802 		bic	r2, r2, #16252928
+ 535 02c8 42EAC742 		orr	r2, r2, r7, lsl #19
+ 536 02cc 1A60     		str	r2, [r3]
+ 537              	.LVL34:
+ 538              	.L22:
+ 671:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 672:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 673:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 674:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 675:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 676:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp2->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 539              		.loc 1 676 5 view .LVU168
+ 540              		.loc 1 676 17 is_stmt 0 view .LVU169
+ 541 02ce 2368     		ldr	r3, [r4]
+ 542              		.loc 1 676 27 view .LVU170
+ 543 02d0 1A68     		ldr	r2, [r3]
+ 544              		.loc 1 676 8 view .LVU171
+ 545 02d2 12F0804F 		tst	r2, #1073741824
+ 546 02d6 08D0     		beq	.L23
+ 677:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 678:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 679:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep2++;
+ 547              		.loc 1 679 7 is_stmt 1 view .LVU172
+ 548              		.loc 1 679 22 is_stmt 0 view .LVU173
+ 549 02d8 0099     		ldr	r1, [sp]
+ 550 02da 0131     		adds	r1, r1, #1
+ 551 02dc 0091     		str	r1, [sp]
+ 552              	.LVL35:
+ 680:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 681:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep2 << OPAMP_INPUT_NONI
+ 553              		.loc 1 681 7 is_stmt 1 view .LVU174
+ 554 02de 1A68     		ldr	r2, [r3]
+ 555 02e0 22F47802 		bic	r2, r2, #16252928
+ 556 02e4 42EAC142 		orr	r2, r2, r1, lsl #19
+ 557 02e8 1A60     		str	r2, [r3]
+ 558              	.LVL36:
+ 559              	.L23:
+ 682:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 683:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 684:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp3->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 560              		.loc 1 684 5 view .LVU175
+ 561              		.loc 1 684 17 is_stmt 0 view .LVU176
+ 562 02ea 2B68     		ldr	r3, [r5]
+ 563              		.loc 1 684 27 view .LVU177
+ 564 02ec 1A68     		ldr	r2, [r3]
+ 565              		.loc 1 684 8 view .LVU178
+ 566 02ee 12F0804F 		tst	r2, #1073741824
+ 567 02f2 07D0     		beq	.L24
+ 685:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 686:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 687:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep3++;
+ 568              		.loc 1 687 7 is_stmt 1 view .LVU179
+ARM GAS  /tmp/cc5AZydg.s 			page 24
+
+
+ 569              		.loc 1 687 22 is_stmt 0 view .LVU180
+ 570 02f4 08F10108 		add	r8, r8, #1
+ 571              	.LVL37:
+ 688:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 689:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep3 << OPAMP_INPUT_NONI
+ 572              		.loc 1 689 7 is_stmt 1 view .LVU181
+ 573 02f8 1A68     		ldr	r2, [r3]
+ 574 02fa 22F47802 		bic	r2, r2, #16252928
+ 575 02fe 42EAC842 		orr	r2, r2, r8, lsl #19
+ 576 0302 1A60     		str	r2, [r3]
+ 577              	.L24:
+ 690:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 691:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 692:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 693:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 694:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 695:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp4->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 696:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 697:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 698:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep4++;
+ 699:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 700:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep4 << OPAMP_INPUT_NONI
+ 701:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 702:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 703:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp5->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 704:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 705:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 706:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep5++;
+ 707:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 708:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep5 << OPAMP_INPUT_NONI
+ 709:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 710:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 711:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 712:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 713:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 714:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep6++;
+ 715:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 716:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONI
+ 717:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 718:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 719:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 720:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     if ((hopamp6->Instance->CSR & OPAMP_CSR_OUTCAL) != 0UL)
+ 721:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     {
+ 722:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Trimming value is actually one value more */
+ 723:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       trimmingvaluep6++;
+ 724:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       /* Set right trimming */
+ 725:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****       MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONI
+ 726:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     }
+ 727:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 728:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 729:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Disable calibration */
+ 730:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp1->Instance->CSR, OPAMP_CSR_CALON);
+ 578              		.loc 1 730 5 view .LVU182
+ 579 0304 3268     		ldr	r2, [r6]
+ 580 0306 1368     		ldr	r3, [r2]
+ 581 0308 23F40063 		bic	r3, r3, #2048
+ 582 030c 1360     		str	r3, [r2]
+ARM GAS  /tmp/cc5AZydg.s 			page 25
+
+
+ 731:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 732:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 733:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 734:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp2->Instance->CSR, OPAMP_CSR_CALON);
+ 583              		.loc 1 734 5 view .LVU183
+ 584 030e 2268     		ldr	r2, [r4]
+ 585 0310 1368     		ldr	r3, [r2]
+ 586 0312 23F40063 		bic	r3, r3, #2048
+ 587 0316 1360     		str	r3, [r2]
+ 735:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp3->Instance->CSR, OPAMP_CSR_CALON);
+ 588              		.loc 1 735 5 view .LVU184
+ 589 0318 2A68     		ldr	r2, [r5]
+ 590 031a 1368     		ldr	r3, [r2]
+ 591 031c 23F40063 		bic	r3, r3, #2048
+ 592 0320 1360     		str	r3, [r2]
+ 736:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 737:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 738:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 739:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp4->Instance->CSR, OPAMP_CSR_CALON);
+ 740:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp5->Instance->CSR, OPAMP_CSR_CALON);
+ 741:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_CALON);
+ 742:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 743:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_CALON);
+ 744:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 745:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 746:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Disable the OPAMPs */
+ 747:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp1->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 593              		.loc 1 747 5 view .LVU185
+ 594 0322 3268     		ldr	r2, [r6]
+ 595 0324 1368     		ldr	r3, [r2]
+ 596 0326 23F00103 		bic	r3, r3, #1
+ 597 032a 1360     		str	r3, [r2]
+ 748:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 749:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 750:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 751:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp2->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 598              		.loc 1 751 5 view .LVU186
+ 599 032c 2268     		ldr	r2, [r4]
+ 600 032e 1368     		ldr	r3, [r2]
+ 601 0330 23F00103 		bic	r3, r3, #1
+ 602 0334 1360     		str	r3, [r2]
+ 752:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp3->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 603              		.loc 1 752 5 view .LVU187
+ 604 0336 2A68     		ldr	r2, [r5]
+ 605 0338 1368     		ldr	r3, [r2]
+ 606 033a 23F00103 		bic	r3, r3, #1
+ 607 033e 1360     		str	r3, [r2]
+ 753:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 754:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 755:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 756:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp4->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 757:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp5->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 758:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 759:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 760:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_OPAMPxEN);
+ 761:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 762:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ARM GAS  /tmp/cc5AZydg.s 			page 26
+
+
+ 763:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Set normal operating mode back */
+ 764:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp1->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 608              		.loc 1 764 5 view .LVU188
+ 609 0340 3268     		ldr	r2, [r6]
+ 610 0342 1368     		ldr	r3, [r2]
+ 611 0344 23F00203 		bic	r3, r3, #2
+ 612 0348 1360     		str	r3, [r2]
+ 765:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 766:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 767:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 768:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp2->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 613              		.loc 1 768 5 view .LVU189
+ 614 034a 2268     		ldr	r2, [r4]
+ 615 034c 1368     		ldr	r3, [r2]
+ 616 034e 23F00203 		bic	r3, r3, #2
+ 617 0352 1360     		str	r3, [r2]
+ 769:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp3->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 618              		.loc 1 769 5 view .LVU190
+ 619 0354 2A68     		ldr	r2, [r5]
+ 620 0356 1368     		ldr	r3, [r2]
+ 621 0358 23F00203 		bic	r3, r3, #2
+ 622 035c 1360     		str	r3, [r2]
+ 770:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 771:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 772:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 773:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp4->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 774:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp5->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 775:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 776:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 777:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     CLEAR_BIT(hopamp6->Instance->CSR, OPAMP_CSR_FORCEVP);
+ 778:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 779:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 780:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Self calibration is successful  */
+ 781:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Store calibration(user timing) results in init structure. */
+ 782:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Select user timing mode */
+ 783:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 784:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Write calibration result N */
+ 785:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp1->Init.TrimmingValueN = trimmingvaluen1;
+ 623              		.loc 1 785 5 view .LVU191
+ 624              		.loc 1 785 34 is_stmt 0 view .LVU192
+ 625 035e C6F834B0 		str	fp, [r6, #52]
+ 786:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 787:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 788:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 789:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp2->Init.TrimmingValueN = trimmingvaluen2;
+ 626              		.loc 1 789 5 is_stmt 1 view .LVU193
+ 627              		.loc 1 789 34 is_stmt 0 view .LVU194
+ 628 0362 C4F834A0 		str	r10, [r4, #52]
+ 790:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp3->Init.TrimmingValueN = trimmingvaluen3;
+ 629              		.loc 1 790 5 is_stmt 1 view .LVU195
+ 630              		.loc 1 790 34 is_stmt 0 view .LVU196
+ 631 0366 C5F83490 		str	r9, [r5, #52]
+ 791:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 792:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 793:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 794:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp4->Init.TrimmingValueN = trimmingvaluen4;
+ 795:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp5->Init.TrimmingValueN = trimmingvaluen5;
+ARM GAS  /tmp/cc5AZydg.s 			page 27
+
+
+ 796:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.TrimmingValueN = trimmingvaluen6;
+ 797:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 798:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.TrimmingValueN = trimmingvaluen6;
+ 799:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 800:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 801:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Write calibration result P */
+ 802:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp1->Init.TrimmingValueP = trimmingvaluep1;
+ 632              		.loc 1 802 5 is_stmt 1 view .LVU197
+ 633              		.loc 1 802 34 is_stmt 0 view .LVU198
+ 634 036a 0199     		ldr	r1, [sp, #4]
+ 635 036c 3163     		str	r1, [r6, #48]
+ 803:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 804:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 805:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 806:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp2->Init.TrimmingValueP = trimmingvaluep2;
+ 636              		.loc 1 806 5 is_stmt 1 view .LVU199
+ 637              		.loc 1 806 34 is_stmt 0 view .LVU200
+ 638 036e 0098     		ldr	r0, [sp]
+ 639 0370 2063     		str	r0, [r4, #48]
+ 807:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp3->Init.TrimmingValueP = trimmingvaluep3;
+ 640              		.loc 1 807 5 is_stmt 1 view .LVU201
+ 641              		.loc 1 807 34 is_stmt 0 view .LVU202
+ 642 0372 C5F83080 		str	r8, [r5, #48]
+ 808:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 809:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 810:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 811:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp4->Init.TrimmingValueP = trimmingvaluep4;
+ 812:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp5->Init.TrimmingValueP = trimmingvaluep5;
+ 813:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.TrimmingValueP = trimmingvaluep6;
+ 814:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 815:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.TrimmingValueP = trimmingvaluep6;
+ 816:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 817:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 818:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* Select user timing mode */
+ 819:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     /* And updated with calibrated settings */
+ 820:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp1->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 643              		.loc 1 820 5 is_stmt 1 view .LVU203
+ 644              		.loc 1 820 32 is_stmt 0 view .LVU204
+ 645 0376 1023     		movs	r3, #16
+ 646 0378 F362     		str	r3, [r6, #44]
+ 821:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 822:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 823:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 824:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp2->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 647              		.loc 1 824 5 is_stmt 1 view .LVU205
+ 648              		.loc 1 824 32 is_stmt 0 view .LVU206
+ 649 037a E362     		str	r3, [r4, #44]
+ 825:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp3->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 650              		.loc 1 825 5 is_stmt 1 view .LVU207
+ 651              		.loc 1 825 32 is_stmt 0 view .LVU208
+ 652 037c EB62     		str	r3, [r5, #44]
+ 826:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 827:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 828:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 829:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp4->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 830:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp5->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 831:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ARM GAS  /tmp/cc5AZydg.s 			page 28
+
+
+ 832:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 833:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     hopamp6->Init.UserTrimming = OPAMP_TRIMMING_USER;
+ 834:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 835:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 836:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen1 << OPAMP_INPUT_INVERT
+ 653              		.loc 1 836 5 is_stmt 1 view .LVU209
+ 654 037e 3268     		ldr	r2, [r6]
+ 655 0380 1368     		ldr	r3, [r2]
+ 656 0382 23F0F853 		bic	r3, r3, #520093696
+ 657 0386 43EA0B63 		orr	r3, r3, fp, lsl #24
+ 658 038a 1360     		str	r3, [r2]
+ 837:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 838:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 839:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 840:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen2 << OPAMP_INPUT_INVERT
+ 659              		.loc 1 840 5 view .LVU210
+ 660 038c 2268     		ldr	r2, [r4]
+ 661 038e 1368     		ldr	r3, [r2]
+ 662 0390 23F0F853 		bic	r3, r3, #520093696
+ 663 0394 43EA0A63 		orr	r3, r3, r10, lsl #24
+ 664 0398 1360     		str	r3, [r2]
+ 841:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen3 << OPAMP_INPUT_INVERT
+ 665              		.loc 1 841 5 view .LVU211
+ 666 039a 2A68     		ldr	r2, [r5]
+ 667 039c 1368     		ldr	r3, [r2]
+ 668 039e 23F0F853 		bic	r3, r3, #520093696
+ 669 03a2 43EA0963 		orr	r3, r3, r9, lsl #24
+ 670 03a6 1360     		str	r3, [r2]
+ 842:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 843:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 844:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 845:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen4 << OPAMP_INPUT_INVERT
+ 846:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen5 << OPAMP_INPUT_INVERT
+ 847:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVERT
+ 848:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 849:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETN, trimmingvaluen6 << OPAMP_INPUT_INVERT
+ 850:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 851:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 852:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp1->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep1 << OPAMP_INPUT_NONINV
+ 671              		.loc 1 852 5 view .LVU212
+ 672 03a8 3268     		ldr	r2, [r6]
+ 673 03aa 1368     		ldr	r3, [r2]
+ 674 03ac 23F47803 		bic	r3, r3, #16252928
+ 675 03b0 43EAC143 		orr	r3, r3, r1, lsl #19
+ 676 03b4 1360     		str	r3, [r2]
+ 853:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32GBK1CB) || defined(STM32G431xx) || defined(STM32G441xx) || defined(STM32G471xx) ||
+ 854:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx) ||
+ 855:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     defined(STM32G491xx) || defined(STM32G4A1xx)
+ 856:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp2->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep2 << OPAMP_INPUT_NONINV
+ 677              		.loc 1 856 5 view .LVU213
+ 678 03b6 2268     		ldr	r2, [r4]
+ 679 03b8 1368     		ldr	r3, [r2]
+ 680 03ba 23F47803 		bic	r3, r3, #16252928
+ 681 03be 43EAC043 		orr	r3, r3, r0, lsl #19
+ 682 03c2 1360     		str	r3, [r2]
+ 857:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp3->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep3 << OPAMP_INPUT_NONINV
+ 683              		.loc 1 857 5 view .LVU214
+ARM GAS  /tmp/cc5AZydg.s 			page 29
+
+
+ 684 03c4 2A68     		ldr	r2, [r5]
+ 685 03c6 1368     		ldr	r3, [r2]
+ 686 03c8 23F47803 		bic	r3, r3, #16252928
+ 687 03cc 43EAC843 		orr	r3, r3, r8, lsl #19
+ 688 03d0 1360     		str	r3, [r2]
+ 858:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32GBK1CB || STM32G431xx || STM32G441xx || STM32G471xx || STM32G473xx || STM32G474xx ||
+ 859:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****           STM32G483xx || STM32G484xx || STM32G491xx || STM32G4A1xx */
+ 860:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #if defined(STM32G473xx) || defined(STM32G474xx) || defined(STM32G483xx) || defined(STM32G484xx)
+ 861:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp4->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep4 << OPAMP_INPUT_NONINV
+ 862:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp5->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep5 << OPAMP_INPUT_NONINV
+ 863:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONINV
+ 864:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #elif defined(STM32G491xx) || defined(STM32G4A1xx)
+ 865:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****     MODIFY_REG(hopamp6->Instance->CSR, OPAMP_CSR_TRIMOFFSETP, trimmingvaluep6 << OPAMP_INPUT_NONINV
+ 866:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** #endif /* STM32G473xx || STM32G474xx || STM32G483xx || STM32G484xx */
+ 867:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 868:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 869:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** 
+ 870:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   return HAL_OK;
+ 689              		.loc 1 870 3 view .LVU215
+ 690              		.loc 1 870 10 is_stmt 0 view .LVU216
+ 691 03d2 0020     		movs	r0, #0
+ 692 03d4 06E0     		b	.L2
+ 693              	.LVL38:
+ 694              	.L25:
+ 695              	.LCFI2:
+ 696              		.cfi_def_cfa_offset 0
+ 697              		.cfi_restore 4
+ 698              		.cfi_restore 5
+ 699              		.cfi_restore 6
+ 700              		.cfi_restore 7
+ 701              		.cfi_restore 8
+ 702              		.cfi_restore 9
+ 703              		.cfi_restore 10
+ 704              		.cfi_restore 11
+ 705              		.cfi_restore 14
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 706              		.loc 1 137 12 view .LVU217
+ 707 03d6 0120     		movs	r0, #1
+ 708              	.LVL39:
+ 871:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c **** }
+ 709              		.loc 1 871 1 view .LVU218
+ 710 03d8 7047     		bx	lr
+ 711              	.LVL40:
+ 712              	.L26:
+ 713              	.LCFI3:
+ 714              		.cfi_def_cfa_offset 48
+ 715              		.cfi_offset 4, -36
+ 716              		.cfi_offset 5, -32
+ 717              		.cfi_offset 6, -28
+ 718              		.cfi_offset 7, -24
+ 719              		.cfi_offset 8, -20
+ 720              		.cfi_offset 9, -16
+ 721              		.cfi_offset 10, -12
+ 722              		.cfi_offset 11, -8
+ 723              		.cfi_offset 14, -4
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 724              		.loc 1 137 12 view .LVU219
+ARM GAS  /tmp/cc5AZydg.s 			page 30
+
+
+ 725 03da 0120     		movs	r0, #1
+ 726              	.LVL41:
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 727              		.loc 1 137 12 view .LVU220
+ 728 03dc 02E0     		b	.L2
+ 729              	.LVL42:
+ 730              	.L27:
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 731              		.loc 1 137 12 view .LVU221
+ 732 03de 0120     		movs	r0, #1
+ 733              	.LVL43:
+ 137:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 734              		.loc 1 137 12 view .LVU222
+ 735 03e0 00E0     		b	.L2
+ 736              	.L28:
+ 141:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 737              		.loc 1 141 12 view .LVU223
+ 738 03e2 0120     		movs	r0, #1
+ 739              	.LVL44:
+ 740              	.L2:
+ 741              		.loc 1 871 1 view .LVU224
+ 742 03e4 03B0     		add	sp, sp, #12
+ 743              	.LCFI4:
+ 744              		.cfi_remember_state
+ 745              		.cfi_def_cfa_offset 36
+ 746              		@ sp needed
+ 747 03e6 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 748              	.LVL45:
+ 749              	.L29:
+ 750              	.LCFI5:
+ 751              		.cfi_restore_state
+ 152:Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_opamp_ex.c ****   }
+ 752              		.loc 1 152 12 view .LVU225
+ 753 03ea 1046     		mov	r0, r2
+ 754 03ec FAE7     		b	.L2
+ 755              		.cfi_endproc
+ 756              	.LFE329:
+ 758              		.text
+ 759              	.Letext0:
+ 760              		.file 2 "/mnt/hd1/tools/stm32ide/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm3
+ 761              		.file 3 "/mnt/hd1/tools/stm32ide/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm3
+ 762              		.file 4 "Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h"
+ 763              		.file 5 "Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h"
+ 764              		.file 6 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h"
+ 765              		.file 7 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_opamp.h"
+ 766              		.file 8 "Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h"
+ARM GAS  /tmp/cc5AZydg.s 			page 31
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32g4xx_hal_opamp_ex.c
+     /tmp/cc5AZydg.s:21     .text.HAL_OPAMPEx_SelfCalibrateAll:00000000 $t
+     /tmp/cc5AZydg.s:27     .text.HAL_OPAMPEx_SelfCalibrateAll:00000000 HAL_OPAMPEx_SelfCalibrateAll
+
+UNDEFINED SYMBOLS
+HAL_Delay

@@ -1,7 +1,7 @@
 
 start :
 	make clean  -C ../../Release
-	-make  all -C ../../Release
+	-make  all  -C ../../Release
 	echo compile done
 
 	which STM32_Programmer_CLI

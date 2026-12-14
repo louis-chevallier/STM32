@@ -15,6 +15,8 @@ RM := rm -rf
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
+
+
 ifneq ($(strip $(CC_DEPS)),)
 -include $(CC_DEPS)
 endif
